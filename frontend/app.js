@@ -38,6 +38,7 @@
   // ------------------------------------------------------------------ views
   function show(view) {
     for (const v of ["home", "loading", "result", "history"]) $(v).hidden = v !== view;
+    $("navHome").classList.toggle("active", view !== "history"); $("historyBtn").classList.toggle("active", view === "history");
     if (view !== "loading" && view !== "history") state.lastView = view;
     window.scrollTo({ top: 0 });
   }
@@ -55,7 +56,7 @@
     return data;
   }
   async function loadStats() {
-    try { const s = await api("stats"); if (s.explained > 0) { $("counter").textContent = t("counter", s.explained); $("counter").hidden = false; } } catch (_) { /* optional */ }
+    try { const s = await api("stats"); if (s.explained > 0) { $("counter").textContent = s.explained.toLocaleString("en-IN"); $("counterBox").hidden = false; } } catch (_) { /* optional */ }
   }
 
   // ------------------------------------------------------------------ files
@@ -95,7 +96,7 @@
     const box = $("thumbs");
     box.innerHTML = state.files.map((f, i) => `<div class="thumb">${f.preview ? `<img src="${f.preview}" alt="">` : `<span class="pdf">PDF<br>${esc(f.name || "")}</span>`}
       <button class="rm" data-rm="${i}" aria-label="Remove">${icon("x")}</button></div>`).join("")
-      + (state.files.length && state.files.length < 3 ? `<button class="add-more" id="addMore" aria-label="Add page">${icon("upload")}</button>` : "");
+      + (state.files.length && state.files.length < 3 ? `<button class="add-more" id="addMore" aria-label="Add page">+</button>` : "");
     box.querySelectorAll("[data-rm]").forEach((b) => (b.onclick = (e) => { e.stopPropagation(); state.files.splice(+b.dataset.rm, 1); state.sample = null; renderThumbs(); }));
     const add = $("addMore"); if (add) add.onclick = (e) => { e.stopPropagation(); $("fileInput").click(); };
     $("drop").classList.toggle("has-files", state.files.length > 0);
@@ -165,7 +166,7 @@
     // verdict
     const risk = ["low", "medium", "high"].includes(r.scam_risk) ? r.scam_risk : "low";
     $("verdict").className = "verdict " + risk;
-    $("verdict").innerHTML = `${icon(risk === "low" ? "shield" : "alert")}<div>${t("verdict")[risk]}<small>${t("verdictSub")[risk]}</small></div>
+    $("verdict").innerHTML = `<span class="v-dot"></span><span class="v-text">${t("verdict")[risk]}</span><span class="v-sub">${t("verdictSub")[risk]}</span>
       ${risk !== "low" ? `<a class="v-call" href="tel:1930">${icon("phone")}${t("call1930")}</a>` : ""}`;
     const oldFlags = document.querySelector(".flags"); if (oldFlags) oldFlags.remove();
     if (risk !== "low" && r.red_flags?.length) $("verdict").insertAdjacentHTML("afterend", `<ul class="flags">${r.red_flags.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`);
@@ -181,14 +182,14 @@
     const dl = (r.deadlines || []).filter((d) => d.date).sort((a, b) => a.date.localeCompare(b.date))[0] || (r.deadlines || [])[0];
     if (dl) {
       const n = dl.date ? daysUntil(dl.date) : null;
-      facts.push(`<div class="fact ${n !== null && n <= 7 && n >= 0 ? "hot" : ""}"><span class="fact-l">${icon("calendar")}${t("deadline")}</span>
+      facts.push(`<div class="fact ${n !== null && n <= 7 && n >= 0 ? "hot" : ""}"><span class="micro">${t("deadline")}</span>
         <span class="fact-v">${esc(dl.date ? fmtDate(dl.date) : dl.text)}</span>
         <span class="fact-s">${n !== null ? `<span class="days ${n <= 7 ? "soon" : ""}">${t("daysLeft", n)}</span> · ` : ""}${esc(dl.label)}</span>
-        ${dl.date ? `<button class="remind" id="remindBtn">${icon("bell")}${t("remind")}</button>` : ""}</div>`);
+        ${dl.date ? `<button class="remind" id="remindBtn">${t("remind")} →</button>` : ""}</div>`);
     }
     const am = (r.amounts || [])[0];
-    if (am) facts.push(`<div class="fact"><span class="fact-l">${icon("rupee")}${t("amount")}</span><span class="fact-v">${esc(am.value)}</span><span class="fact-s">${esc(am.label)}</span></div>`);
-    facts.push(`<div class="fact"><span class="fact-l">${icon("clock")}${t("urgencyL")}</span><span class="fact-v" style="color:${r.urgency === "high" ? "var(--red)" : "inherit"}">${t("urgency")[r.urgency] || r.urgency}</span></div>`);
+    if (am) facts.push(`<div class="fact"><span class="micro">${t("amount")}</span><span class="fact-v">${esc(am.value)}</span><span class="fact-s">${esc(am.label)}</span></div>`);
+    facts.push(`<div class="fact"><span class="micro">${t("urgencyL")}</span><span class="fact-v" style="color:${r.urgency === "high" ? "var(--red)" : "inherit"}">${t("urgency")[r.urgency] || r.urgency}</span></div>`);
     $("facts").innerHTML = facts.join("");
     if ($("remindBtn")) $("remindBtn").onclick = () => addReminder(dl, r);
 
@@ -210,15 +211,15 @@
     $("tabs").hidden = !tabs.length;
 
     // side: help + preview
-    $("helpBox").innerHTML = `${r.contact ? `<h4>${t("whereHelp")}</h4><p>${esc(r.contact)}</p>` : ""}
-      ${r.safety_advice ? `<p class="safe">${icon("shield")}<span>${esc(r.safety_advice)}</span></p>` : ""}`;
+    $("helpBox").innerHTML = `${r.contact ? `<span class="micro">${t("whereHelp")}</span><p>${esc(r.contact)}</p>` : ""}
+      ${r.safety_advice ? `<p class="safe">${esc(r.safety_advice)}</p>` : ""}`;
     $("helpBox").hidden = !r.contact && !r.safety_advice;
     $("preview").innerHTML = state.files.filter((f) => f.preview).map((f) => `<img src="${f.preview}" alt="">`).join("") || (r._thumb ? `<img src="${r._thumb}" alt="">` : "");
 
     // ask
     $("askCard").hidden = state.shared;
-    $("suggest").innerHTML = t("suggest").map((q) => `<button class="chip" type="button">${esc(q)}</button>`).join("");
-    $("suggest").querySelectorAll(".chip").forEach((c) => (c.onclick = () => { $("askInput").value = c.textContent; $("askForm").requestSubmit(); }));
+    $("suggest").innerHTML = t("suggest").map((q) => `<button type="button">${esc(q)}</button>`).join("");
+    $("suggest").querySelectorAll("button").forEach((c) => (c.onclick = () => { $("askInput").value = c.textContent; $("askForm").requestSubmit(); }));
     $("listenBtn").innerHTML = state.speaking ? `${icon("stop")}<span>${t("stop")}</span>` : `${icon("volume")}<span>${t("listen")}</span>`;
   }
 
@@ -324,14 +325,14 @@
     const up = [];
     state.history.forEach((h) => (h.deadlines || []).forEach((d) => { if (d.date && daysUntil(d.date) >= 0) up.push({ ...d, h }); }));
     up.sort((a, b) => a.date.localeCompare(b.date));
-    $("upcoming").innerHTML = up.length ? `<div class="up"><h4>${t("upcoming")}</h4>${up.slice(0, 5).map((d) => {
+    $("upcoming").innerHTML = up.length ? `<div class="up"><span class="micro">${t("upcoming")}</span>${up.slice(0, 5).map((d) => {
       const n = daysUntil(d.date); return `<div><span>${esc(d.label)}</span><span class="${n <= 7 ? "soon" : ""}">${t("daysLeft", n)}</span></div>`; }).join("")}</div>` : "";
     $("historyList").innerHTML = state.history.length ? state.history.map((h, i) => `
       <div class="h-item" role="button" tabindex="0" data-open="${i}">
-        <span class="h-dot ${esc(h.scam_risk)}"></span>
-        <span class="h-main"><b>${esc(h.headline || h.title)}</b><span>${new Date(h._at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} · ${esc(DOC_TYPES[h.doc_type] || "")}</span></span>
+        <span class="h-n">${String(i + 1).padStart(2, "0")}</span>
+        <span class="h-main"><b>${esc(h.headline || h.title)}</b><span class="h-meta"><span class="h-dot ${esc(h.scam_risk)}"></span><span class="micro">${new Date(h._at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} · ${esc(DOC_TYPES[h.doc_type] || "")}</span></span></span>
         <button class="h-del" data-del="${i}" title="${t("del")}">${icon("trash")}</button>
-      </div>`).join("") : `<p class="muted">${t("noHistory")}</p>`;
+      </div>`).join("") : `<p class="empty">${t("noHistory")}</p>`;
     $("historyList").querySelectorAll("[data-open]").forEach((el) => (el.onclick = (e) => {
       if (e.target.closest("[data-del]")) return;
       stopSpeaking(); state.files = []; state.shared = false; state.result = state.history[+el.dataset.open]; state.tab = null;
@@ -342,6 +343,7 @@
     }));
   }
   $("historyBtn").onclick = () => { renderHistory(); show("history"); };
+  $("navHome").onclick = () => { if (!$("loading").hidden) return; if (state.result && !$("history").hidden) return show("result"); goHome(); };
   $("historyBack").onclick = () => show(state.lastView === "result" && state.result ? "result" : "home");
 
   // ------------------------------------------------------------------ shared link
@@ -352,6 +354,7 @@
   }
 
   // ------------------------------------------------------------------ init
+  $("listenBtn").innerHTML = `${icon("volume")}<span>${t("listen")}</span>`;
   paintIcons(); applySize(); applyI18n(); loadStats(); renderThumbs();
   const sid = new URLSearchParams(location.search).get("s");
   if (sid) openShared(sid);

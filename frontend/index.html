@@ -3,115 +3,118 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Kagaz Saathi — Understand any official paper</title>
-  <meta name="description" content="Photo of any notice, bill or letter → plain explanation, deadlines, next steps and scam check, in 12 Indian languages." />
+  <title>Kagaz Saathi — Understand every official paper</title>
+  <meta name="description" content="Photograph any notice, bill or letter. Get a plain explanation, deadlines, next steps and a scam check in 12 Indian languages." />
   <meta name="theme-color" content="#ffffff" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23dc2626'/><text x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>क</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='white'/><path d='M7 5 L16 18 L25 5 L21 5 L16 12 L11 5 Z M14 20 L16 27 L18 20 Z' fill='%23c8102e'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
   <header class="nav">
     <div class="nav-inner">
-      <a class="brand" href="./" aria-label="Kagaz Saathi home"><span class="mark">क</span><span class="brand-name">Kagaz Saathi</span></a>
-      <nav class="nav-actions">
-        <button class="nav-btn" id="historyBtn" title="My papers"><i data-icon="history"></i><span class="hide-sm" data-i18n="myPapers">My papers</span><span class="badge" id="historyCount" hidden></span></button>
-        <button class="nav-btn" id="sizeBtn" title="Text size"><i data-icon="type"></i></button>
-        <button class="nav-btn" id="uiLangBtn" title="Interface language">हिं</button>
+      <a class="brand" href="./" aria-label="Kagaz Saathi home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5 L16 18 L25 5 L21 5 L16 12 L11 5 Z M14 20 L16 27 L18 20 Z" fill="currentColor"/></svg>
+        <span>KAGAZ&nbsp;SAATHI</span>
+      </a>
+      <nav class="nav-links">
+        <button class="nav-link active" id="navHome"><span data-i18n="navExplain">Explain</span></button>
+        <button class="nav-link" id="historyBtn"><span data-i18n="myPapers">My papers</span><sup id="historyCount" hidden></sup></button>
+        <button class="nav-link hide-sm" id="sizeBtn" title="Text size">A<small>A</small></button>
+        <button class="nav-pill" id="uiLangBtn" title="Interface language">हिंदी</button>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- ============ HOME ============ -->
+  <main id="main" class="wrap">
+    <!-- ================================================= HOME -->
     <section id="home" class="view">
-      <div class="home-grid">
-        <div class="hero">
-          <p class="eyebrow" data-i18n="eyebrow">Free · No sign-up · 12 languages</p>
-          <h1 data-i18n-html="heroTitle">Understand any<br><span class="red">official paper.</span></h1>
-          <p class="lead" data-i18n="heroSub">Snap a photo. Get what it means, what to do, and whether it's a scam.</p>
-          <ul class="features">
-            <li><i data-icon="globe"></i><span data-i18n="f1">Your language</span></li>
-            <li><i data-icon="clock"></i><span data-i18n="f2">Deadlines</span></li>
-            <li><i data-icon="shield"></i><span data-i18n="f3">Scam check</span></li>
-            <li><i data-icon="volume"></i><span data-i18n="f4">Read aloud</span></li>
-          </ul>
-          <p class="counter" id="counter" hidden></p>
-        </div>
+      <div class="hero">
+        <p class="label"><span class="rule"></span><span data-i18n="eyebrow">For every Indian household</span></p>
+        <h1 data-i18n-html="heroTitle">Understand every <em>official</em> paper you receive.</h1>
+        <p class="lead" data-i18n="heroSub">Photograph a notice, bill or letter. Kagaz Saathi tells you what it means, what to do next, and whether it is a scam.</p>
+      </div>
 
-        <div class="panel upload-panel">
+      <div class="home-grid">
+        <div class="upload">
           <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload a photo or PDF">
             <input id="fileInput" type="file" accept="image/*,application/pdf" multiple hidden />
             <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
-            <div class="drop-empty" id="dropEmpty">
-              <div class="drop-icon"><i data-icon="upload"></i></div>
-              <p class="drop-title"><span class="only-desktop" data-i18n="dropDesk">Drop a photo or PDF here</span><span class="only-mobile" data-i18n="dropMob">Add a photo of your paper</span></p>
-              <p class="muted small only-desktop" data-i18n="dropHint">or click to browse · Ctrl+V to paste</p>
+            <div class="drop-empty">
+              <svg class="drop-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M16 16h16M16 22h16M16 28h10" stroke="currentColor" stroke-width="1.2"/><circle cx="34" cy="36" r="7" fill="#fff" stroke="#c8102e" stroke-width="1.2"/><path d="M34 32.5v7M30.5 36h7" stroke="#c8102e" stroke-width="1.2"/></svg>
+              <p class="drop-title"><span class="only-desktop" data-i18n="dropDesk">Drop a photo or PDF</span><span class="only-mobile" data-i18n="dropMob">Add a photo of your paper</span></p>
+              <p class="micro only-desktop" data-i18n="dropHint">Click to browse · Ctrl+V to paste</p>
             </div>
             <div class="thumbs" id="thumbs"></div>
           </div>
 
           <div class="btn-row only-mobile">
-            <button class="btn btn-dark" id="cameraBtn"><i data-icon="camera"></i><span data-i18n="camera">Camera</span></button>
-            <button class="btn btn-light" id="galleryBtn"><i data-icon="image"></i><span data-i18n="gallery">Gallery / PDF</span></button>
+            <button class="btn btn-dark" id="cameraBtn" data-i18n="camera">Camera</button>
+            <button class="btn btn-line" id="galleryBtn" data-i18n="gallery">Gallery / PDF</button>
           </div>
 
-          <button class="link-btn" id="pasteToggle"><i data-icon="message"></i><span data-i18n="pasteToggle">Paste an SMS or message instead</span></button>
+          <button class="text-link" id="pasteToggle" data-i18n="pasteToggle">Or paste an SMS / WhatsApp message</button>
           <textarea id="pasteText" rows="3" hidden data-i18n-ph="pastePh" placeholder="Paste the message text…"></textarea>
 
           <div class="explain-row">
-            <label class="select-wrap" title="Explain in">
-              <i data-icon="globe"></i>
+            <label class="select">
+              <span class="micro" data-i18n="explainIn">Explain in</span>
               <select id="outLang" aria-label="Explain in"></select>
             </label>
-            <button class="btn btn-red btn-lg" id="explainBtn" disabled><span data-i18n="explainBtn">Explain</span><i data-icon="arrow"></i></button>
+            <button class="btn btn-red" id="explainBtn" disabled><span data-i18n="explainBtn">Explain</span><span class="arrow">→</span></button>
           </div>
 
           <div class="samples">
-            <span class="muted small" data-i18n="trySample">Try a sample</span>
-            <div class="chips">
-              <button class="chip" data-sample="electricity" data-i18n="sElectric">Electricity bill</button>
-              <button class="chip" data-sample="scholarship" data-i18n="sScholar">Scholarship letter</button>
-              <button class="chip chip-red" data-sample="scam" data-i18n="sScam">"Police" notice</button>
-            </div>
+            <span class="micro" data-i18n="trySample">Try a sample</span>
+            <button class="sample" data-sample="electricity" data-i18n="sElectric">Electricity bill</button>
+            <button class="sample" data-sample="scholarship" data-i18n="sScholar">Scholarship letter</button>
+            <button class="sample red" data-sample="scam" data-i18n="sScam">“Police” notice</button>
           </div>
-          <p class="privacy"><i data-icon="lock"></i><span data-i18n="privacy">Photos are never stored.</span></p>
+        </div>
+
+        <div class="stats">
+          <div><span class="stat-n">12</span><span class="micro" data-i18n="st1">Indian languages</span></div>
+          <div><span class="stat-n">1930</span><span class="micro" data-i18n="st2">One-tap fraud helpline</span></div>
+          <div><span class="stat-n">0</span><span class="micro" data-i18n="st3">Photos stored</span></div>
+          <div id="counterBox" hidden><span class="stat-n" id="counter"></span><span class="micro" data-i18n="st4">Papers explained</span></div>
         </div>
       </div>
 
-      <div class="steps3">
-        <div><span class="num">1</span><b data-i18n="s1">Snap</b><span data-i18n="s1d">Photo, PDF or SMS</span></div>
-        <div><span class="num">2</span><b data-i18n="s2">Understand</b><span data-i18n="s2d">Plain words, your language</span></div>
-        <div><span class="num">3</span><b data-i18n="s3">Act</b><span data-i18n="s3d">Steps, reminders, scam alerts</span></div>
+      <div class="pillars">
+        <div class="pillar"><span class="num">01</span><h3 data-i18n="p1">Plain words</h3><p data-i18n="p1d">The meaning in two sentences, in your own language.</p></div>
+        <div class="pillar"><span class="num">02</span><h3 data-i18n="p2">Deadlines</h3><p data-i18n="p2d">Dates, amounts and a reminder in one tap.</p></div>
+        <div class="pillar"><span class="num">03</span><h3 data-i18n="p3">Scam shield</h3><p data-i18n="p3d">Spots fake notices before money moves.</p></div>
+        <div class="pillar"><span class="num">04</span><h3 data-i18n="p4">Read aloud</h3><p data-i18n="p4d">Listen, ask by voice, share with family.</p></div>
       </div>
     </section>
 
-    <!-- ============ LOADING ============ -->
-    <section id="loading" class="view center" hidden>
-      <div class="loader"><div class="scan"></div></div>
+    <!-- ================================================= LOADING -->
+    <section id="loading" class="view loading" hidden>
+      <p class="label"><span class="rule"></span><span data-i18n="reading">Reading</span></p>
       <p class="loading-msg" id="loadingMsg"></p>
+      <div class="progress"><span></span></div>
     </section>
 
-    <!-- ============ RESULT ============ -->
+    <!-- ================================================= RESULT -->
     <section id="result" class="view" hidden>
-      <div class="result-top">
-        <button class="link-btn" id="backBtn"><i data-icon="back"></i><span data-i18n="newDoc">New paper</span></button>
-        <label class="select-wrap compact" title="Change language">
-          <i data-icon="globe"></i><select id="reLang" aria-label="Change language"></select>
-        </label>
+      <div class="result-bar">
+        <button class="text-link" id="backBtn">← <span data-i18n="newDoc">New paper</span></button>
+        <label class="select compact"><span class="micro" data-i18n="language">Language</span><select id="reLang" aria-label="Change language"></select></label>
       </div>
-      <p class="shared-note" id="sharedNote" hidden><i data-icon="share"></i><span data-i18n="sharedView">Shared with you</span></p>
+      <p class="shared-note" id="sharedNote" hidden data-i18n="sharedView">Someone shared this explanation with you</p>
 
       <div class="result-grid">
-        <div class="result-main">
+        <article class="result-main">
           <div class="verdict" id="verdict"></div>
-          <h2 class="headline" id="rHeadline"></h2>
-          <p class="issued" id="rIssued"></p>
+          <h1 class="headline" id="rHeadline"></h1>
+          <p class="issued micro" id="rIssued"></p>
 
           <div class="next" id="nextBox">
-            <span class="next-label" data-i18n="nextStep">Do this next</span>
+            <span class="micro red" data-i18n="nextStep">Do this next</span>
             <p id="rNext"></p>
           </div>
 
@@ -119,51 +122,52 @@
 
           <div class="facts" id="facts"></div>
 
-          <div class="tabs" role="tablist" id="tabs"></div>
+          <nav class="tabs" role="tablist" id="tabs"></nav>
           <div class="tab-body" id="tabBody"></div>
 
           <div class="ask" id="askCard">
+            <p class="label"><span class="rule"></span><span data-i18n="askTitle">Ask a question</span></p>
             <div class="chat" id="chat"></div>
             <form class="ask-row" id="askForm">
               <input id="askInput" type="text" autocomplete="off" data-i18n-ph="askPh" placeholder="Ask anything about this paper…" />
-              <button type="button" class="icon-btn" id="micBtn" title="Speak"><i data-icon="mic"></i></button>
-              <button type="submit" class="icon-btn icon-red" title="Ask"><i data-icon="send"></i></button>
+              <button type="button" class="sq-btn" id="micBtn" title="Speak"><i data-icon="mic"></i></button>
+              <button type="submit" class="sq-btn dark" title="Ask"><i data-icon="arrow"></i></button>
             </form>
-            <div class="chips suggest" id="suggest"></div>
+            <div class="suggest" id="suggest"></div>
           </div>
-        </div>
+        </article>
 
         <aside class="result-side">
-          <div class="panel actions">
-            <button class="action" id="listenBtn"><i data-icon="volume"></i><span data-i18n="listen">Listen</span></button>
+          <div class="actions">
+            <button class="action" id="listenBtn"></button>
             <button class="action" id="shareBtn"><i data-icon="whatsapp"></i><span data-i18n="share">WhatsApp</span></button>
             <button class="action" id="copyBtn"><i data-icon="copy"></i><span data-i18n="copy">Copy</span></button>
             <button class="action" id="printBtn"><i data-icon="printer"></i><span data-i18n="print">Save PDF</span></button>
           </div>
-          <div class="panel help" id="helpBox"></div>
+          <div class="help" id="helpBox"></div>
           <div class="preview" id="preview"></div>
         </aside>
       </div>
     </section>
 
-    <!-- ============ HISTORY ============ -->
+    <!-- ================================================= HISTORY -->
     <section id="history" class="view" hidden>
-      <div class="result-top">
-        <button class="link-btn" id="historyBack"><i data-icon="back"></i><span data-i18n="back">Back</span></button>
-      </div>
-      <h2 class="h2" data-i18n="myPapers">My papers</h2>
-      <p class="muted small" data-i18n="historyNote">Saved only on this device.</p>
+      <div class="result-bar"><button class="text-link" id="historyBack">← <span data-i18n="back">Back</span></button></div>
+      <p class="label"><span class="rule"></span><span data-i18n="historyNote">Saved only on this device</span></p>
+      <h1 class="headline" data-i18n="myPapers">My papers</h1>
       <div id="upcoming"></div>
       <div class="history-list" id="historyList"></div>
     </section>
-
-    <div class="toast" id="toast" hidden></div>
-    <div class="error-bar" id="error" hidden></div>
   </main>
 
+  <div class="toast" id="toast" hidden></div>
+  <div class="error-bar" id="error" hidden></div>
+
   <footer class="foot">
-    <span data-i18n="footer">Guidance, not legal advice. Cyber fraud helpline: 1930.</span>
-    <span class="muted">Built on AWS</span>
+    <div class="foot-inner">
+      <span class="micro" data-i18n="footer">Guidance, not legal advice · Cyber fraud helpline 1930</span>
+      <span class="micro">Built on AWS</span>
+    </div>
   </footer>
 
   <script src="icons.js"></script>
