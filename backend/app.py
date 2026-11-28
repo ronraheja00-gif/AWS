@@ -17,7 +17,8 @@ import secrets
 import time
 
 MOCK_MODE = os.environ.get("MOCK_MODE") == "1"
-MODEL_ID = os.environ.get("MODEL_ID", "amazon.nova-lite-v1:0")
+MODEL_ID = os.environ.get("MODEL_ID", "amazon.nova-pro-v1:0")
+FALLBACK_MODEL_ID = os.environ.get("FALLBACK_MODEL_ID", "amazon.nova-lite-v1:0")
 BEDROCK_REGION = os.environ.get("BEDROCK_REGION", "us-east-1")
 TABLE_NAME = os.environ.get("TABLE_NAME", "")
 MAX_FILES = 3
@@ -76,7 +77,9 @@ action_steps must be SAFETY steps only (do not pay, do not click links, do not c
 contact the real organisation through its official website/branch/helpline, report on 1930 or cybercrime.gov.in).
 NEVER repeat a suspicious link, phone number or UPI ID as something to use - only mention it inside red_flags.
 
-Return your answer by calling the explain_document tool. If tools are not available, respond with ONLY a single
+Return your answer by calling the explain_document tool and fill EVERY field: list every amount and every date or
+time limit that appears in the document, transcribe the important original text, and for suspicious documents list
+at least 3 concrete red flags. If tools are not available, respond with ONLY a single
 JSON object (no markdown) with these fields:
 {
   "doc_type": one of ["utility_bill","government_notice","scholarship","bank_kyc","legal_police","tax","health","insurance","land_property","ration_welfare","education","employment","sms_message","other"],
@@ -108,30 +111,48 @@ at most 6 sentences. If the document does not contain the answer, say so honestl
 Never ask for or encourage sharing OTPs, PINs or passwords. Reply in {lang}, in its native script, plain text only."""
 
 
-_STR = {"type": "string"}
-_STRS = {"type": "array", "items": {"type": "string"}}
+def _s(desc):
+    return {"type": "string", "description": desc}
+
+
+def _arr(item, desc):
+    return {"type": "array", "items": item, "description": desc}
+
+
 EXPLAIN_TOOL = {"toolSpec": {
     "name": "explain_document",
-    "description": "Return the plain-language explanation of the citizen's document.",
+    "description": "Return the complete plain-language explanation of the citizen's document. Fill EVERY field.",
     "inputSchema": {"json": {
         "type": "object",
         "properties": {
             "doc_type": {"type": "string", "enum": ["utility_bill", "government_notice", "scholarship", "bank_kyc",
                          "legal_police", "tax", "health", "insurance", "land_property", "ration_welfare",
                          "education", "employment", "sms_message", "other"]},
-            "headline": _STR, "title": _STR, "issued_by": _STR, "summary": _STR, "next_step": _STR,
+            "headline": _s("Max 8 words: what this paper means for the reader (target language)."),
+            "title": _s("Short formal name of the document (target language)."),
+            "issued_by": _s("Who sent it, exactly as written."),
+            "summary": _s("Max 2 short sentences, plain words (target language)."),
+            "next_step": _s("The single most important action, max 15 words (target language)."),
             "urgency": {"type": "string", "enum": ["low", "medium", "high"]},
-            "key_points": _STRS,
-            "amounts": {"type": "array", "items": {"type": "object", "properties": {"label": _STR, "value": _STR}}},
-            "deadlines": {"type": "array", "items": {"type": "object", "properties": {
-                "label": _STR, "date": {"type": "string", "description": "YYYY-MM-DD, or empty if unknown"}, "text": _STR}}},
-            "action_steps": _STRS, "documents_needed": _STRS, "contact": _STR,
+            "key_points": _arr({"type": "string"}, "3-5 short points (target language)."),
+            "amounts": _arr({"type": "object", "properties": {"label": _s("What the money is for (target language)"), "value": _s("Amount exactly as written")}, "required": ["label", "value"]},
+                            "EVERY money amount in the document. Empty only if there is no amount."),
+            "deadlines": _arr({"type": "object", "properties": {"label": _s("What must happen by then (target language)"), "date": _s("YYYY-MM-DD, or empty if not a calendar date"), "text": _s("The date/time limit exactly as written")}, "required": ["label", "date", "text"]},
+                              "EVERY date or time limit the reader must act by (including 'within 2 hours'). Empty only if none."),
+            "action_steps": _arr({"type": "string"}, "3-5 ordered steps (target language)."),
+            "documents_needed": _arr({"type": "string"}, "Documents/numbers to keep ready (target language)."),
+            "contact": _s("Official place or helpline for help (target language)."),
             "scam_risk": {"type": "string", "enum": ["low", "medium", "high"]},
-            "red_flags": _STRS, "safety_advice": _STR,
-            "glossary": {"type": "array", "items": {"type": "object", "properties": {"term": _STR, "meaning": _STR}}},
-            "original_language": _STR, "original_text": _STR,
+            "red_flags": _arr({"type": "string"}, "Specific suspicious things found (target language). For medium/high scam_risk list at least 3."),
+            "safety_advice": _s("One short safety sentence (target language)."),
+            "glossary": _arr({"type": "object", "properties": {"term": _s("Difficult word from the document"), "meaning": _s("Simple meaning (target language)")}, "required": ["term", "meaning"]},
+                             "2-4 difficult words from the document."),
+            "original_language": _s("Language the document is written in (English name)."),
+            "original_text": _s("Faithful transcription of the document's important text in its original language, max 1500 characters."),
         },
-        "required": ["doc_type", "headline", "summary", "next_step", "urgency", "scam_risk", "action_steps"],
+        "required": ["doc_type", "headline", "title", "issued_by", "summary", "next_step", "urgency", "key_points",
+                     "amounts", "deadlines", "action_steps", "documents_needed", "contact", "scam_risk", "red_flags",
+                     "safety_advice", "glossary", "original_language", "original_text"],
     }},
 }}
 
@@ -178,9 +199,22 @@ def _parse_json(text):
         raise
 
 
+def _call(**kw):
+    """Call Bedrock with the main model; if it is not available on this account, retry once with the fallback model."""
+    client = _client("bedrock-runtime", BEDROCK_REGION)
+    try:
+        return client.converse(modelId=MODEL_ID, **kw)
+    except Exception as e:
+        name = getattr(e, "response", {}).get("Error", {}).get("Code", "") if hasattr(e, "response") else ""
+        if FALLBACK_MODEL_ID and FALLBACK_MODEL_ID != MODEL_ID and (
+                name in ("AccessDeniedException", "ResourceNotFoundException") or "model" in str(e).lower() and ("access" in str(e).lower() or "not found" in str(e).lower())):
+            print("main model unavailable, using fallback:", repr(e)[:200])
+            return client.converse(modelId=FALLBACK_MODEL_ID, **kw)
+        raise
+
+
 def _converse(system, content, max_tokens=2500, temperature=0.2):
-    resp = _client("bedrock-runtime", BEDROCK_REGION).converse(
-        modelId=MODEL_ID,
+    resp = _call(
         system=[{"text": system}],
         messages=[{"role": "user", "content": content}],
         inferenceConfig={"maxTokens": max_tokens, "temperature": temperature},
@@ -190,10 +224,9 @@ def _converse(system, content, max_tokens=2500, temperature=0.2):
 
 def _structured(system, content):
     """Ask for the explanation via forced tool use (valid JSON by construction); fall back to text JSON + one repair."""
-    client = _client("bedrock-runtime", BEDROCK_REGION)
     try:
-        resp = client.converse(
-            modelId=MODEL_ID, system=[{"text": system}], messages=[{"role": "user", "content": content}],
+        resp = _call(
+            system=[{"text": system}], messages=[{"role": "user", "content": content}],
             inferenceConfig={"maxTokens": 3000, "temperature": 0.1},
             toolConfig={"tools": [EXPLAIN_TOOL], "toolChoice": {"tool": {"name": "explain_document"}}},
         )

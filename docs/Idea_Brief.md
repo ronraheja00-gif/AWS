@@ -76,7 +76,7 @@ Every answer opens with a **verdict** (Looks genuine / Be careful / Likely a sca
 
 ## 5. How it works
 
-Phone browser → **Amazon CloudFront** (one HTTPS URL, India edges) → **S3** (web app) and **API Gateway → AWS Lambda** → **Amazon Bedrock (Amazon Nova Lite, multimodal)**. One model call reads the photo, transcribes it, understands it, translates it into the chosen language, extracts structured dates/amounts/steps and runs the scam check. **Amazon Polly** speaks it. **DynamoDB** stores share links and impact counters. The whole system is serverless, so it costs ~₹0 when idle and scales automatically. *(Details in the Build Summary.)*
+Phone browser → **Amazon CloudFront** (one HTTPS URL, India edges) → **S3** (web app) and **API Gateway → AWS Lambda** → **Amazon Bedrock (Amazon Nova Pro, multimodal)**. One model call reads the photo, transcribes it, understands it, translates it into the chosen language, extracts structured dates/amounts/steps and runs the scam check. **Amazon Polly** speaks it. **DynamoDB** stores share links and impact counters. The whole system is serverless, so it costs ~₹0 when idle and scales automatically. *(Details in the Build Summary.)*
 
 ## 6. Impact: why it matters
 

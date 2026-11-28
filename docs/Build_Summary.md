@@ -15,7 +15,7 @@ A fully **serverless** design on the **AWS Free Tier**. There are no servers to 
 
 | AWS service | What it does in Kagaz Saathi | Why this service |
 |---|---|---|
-| **Amazon Bedrock: Amazon Nova Lite** | Reads the photo/PDF, transcribes it, explains it in simple language in 12 Indian languages, extracts deadlines/amounts/steps/documents as JSON, and checks for scam red flags. Also answers follow-up questions. | **Multimodal**: one call goes from image to understanding, with no separate OCR pipeline. Strong multilingual output in Indic scripts, very low cost per call, and fully managed. We use the **Converse API**, so the model can be swapped with a single parameter. |
+| **Amazon Bedrock: Amazon Nova Pro** (Nova Lite as automatic fallback) | Reads the photo/PDF, transcribes it, explains it in simple language in 12 Indian languages, extracts deadlines/amounts/steps/documents as JSON, and checks for scam red flags. Also answers follow-up questions. | **Multimodal**: one call goes from image to understanding, with no separate OCR pipeline. Strong multilingual output in Indic scripts, very low cost per call, and fully managed. We use the **Converse API**, so the model can be swapped with a single parameter. |
 | **Amazon Bedrock: "Write my reply"** (`/api/draft`) | Drafts a formal letter (instalments, already paid, correction, information request, cyber-fraud complaint) grounded in the explained document and the user's optional details. | Same model, separate prompt with strict rules: placeholders for missing data, never OTP/PIN/Aadhaar, under 220 words, in the user's language. |
 | **Amazon Polly** (neural voice *Kajal*) | Reads the explanation aloud in Hindi and Indian English. | Natural Indian-accent neural voice, making the app usable by people who cannot read. Free Tier covers our usage. Other languages fall back to the phone's built-in voice. |
 | **AWS Lambda** (Python 3.12, Graviton/arm64) | Single function with `/explain`, `/ask`, `/draft`, `/speak`, `/share`, `/stats` routes. Validates input, calls Bedrock/Polly, normalises AI output. | Pay-per-request, scales to zero, 1M free requests/month. arm64 is cheaper and faster. |
@@ -31,7 +31,7 @@ A fully **serverless** design on the **AWS Free Tier**. There are no servers to 
 
 1. The user takes a photo in the browser. The app **compresses it on the phone** (max 1600 px JPEG, usually ~300 KB) so it uploads quickly even on 3G.
 2. `POST /api/explain` → CloudFront → API Gateway → Lambda.
-3. Lambda sends the image plus a carefully engineered system prompt to **Nova Lite** via the Bedrock **Converse API**. The prompt makes the model:
+3. Lambda sends the image plus a carefully engineered system prompt to **Amazon Nova Pro** via the Bedrock **Converse API** (forced tool use, so the answer is always valid structured JSON). The prompt makes the model:
    - write for a person with primary-school education, in the chosen language and its native script;
    - never invent facts that are not on the paper;
    - return a strict **JSON schema** (summary, urgency, key points, amounts, deadlines with ISO dates, steps, documents, contact, glossary, original text);

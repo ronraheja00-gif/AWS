@@ -28,7 +28,7 @@ Kagaz Saathi is a mobile web app. Take a photo of an electricity notice, scholar
 
 ![Architecture](deliverables/Architecture_Diagram.png)
 
-CloudFront → S3 (web app) + API Gateway → Lambda → **Amazon Bedrock (Amazon Nova Lite, multimodal)**, **Amazon Polly**, **DynamoDB**. Everything is serverless, on the Free Tier, and defined in [`template.yaml`](template.yaml) (AWS SAM).
+CloudFront → S3 (web app) + API Gateway → Lambda → **Amazon Bedrock (Amazon Nova Pro, multimodal)**, **Amazon Polly**, **DynamoDB**. Everything is serverless, on the Free Tier, and defined in [`template.yaml`](template.yaml) (AWS SAM).
 
 ```
 backend/app.py         Lambda: /api/explain /api/ask /api/draft /api/speak /api/share /api/stats
@@ -51,7 +51,7 @@ deliverables/          PDFs, architecture diagram, screenshots for submission
    ```bash
    aws bedrock-runtime converse --region us-east-1 --model-id amazon.nova-lite-v1:0 --messages '[{"role":"user","content":[{"text":"Say namaste"}]}]' --query 'output.message.content[0].text'
    ```
-   If it prints a reply, you're good. If you get *AccessDenied / model access*, open **Amazon Bedrock → Model access** in **us-east-1**, enable **Amazon Nova Lite**, and retry.
+   If it prints a reply, you're good. If you get *AccessDenied / model access*, open **Amazon Bedrock → Model access** in **us-east-1**, enable **Amazon Nova Pro** and **Amazon Nova Lite**, and retry.
 4. In the same CloudShell:
    ```bash
    git clone https://github.com/ronraheja00-gif/AWS.git kagaz-saathi

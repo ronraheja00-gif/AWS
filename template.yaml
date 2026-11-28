@@ -5,8 +5,8 @@ Description: Kagaz Saathi - understand any official document in your own languag
 Parameters:
   ModelId:
     Type: String
-    Default: amazon.nova-lite-v1:0
-    Description: Amazon Bedrock model (multimodal - reads photos and PDFs)
+    Default: amazon.nova-pro-v1:0
+    Description: Amazon Bedrock model (multimodal - reads photos and PDFs). Falls back to Nova Lite if unavailable.
   BedrockRegion:
     Type: String
     Default: us-east-1
