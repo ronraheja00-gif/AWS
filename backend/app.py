@@ -64,22 +64,36 @@ requests for OTP/PIN/Aadhaar copies, mobile-number-only contact, urgent deadline
 non-government email domains, links that are not .gov.in/.nic.in or the official company site. Real Indian police \
 and agencies never arrest people over video calls and never ask for money to "settle" a case.
 
-Respond with ONLY a single JSON object, no markdown, using exactly this schema:
+WRITING RULES (very important - users have little time and little reading practice):
+- "headline": one short line, max 8 words, saying what this paper IS for the reader (e.g. "Pay your electricity bill by 12 Dec").
+- "next_step": the single most important thing to do now, one sentence, max 15 words.
+- "summary": max 2 short sentences. Lead with what it means for the reader, not with "This letter is...".
+- Lists: max 5 items, each max 15 words. Plain everyday words. No legal or bank jargon.
+
+SCAM RULES: if scam_risk is "high" or "medium", the headline must say it looks like a scam/fraud, next_step and
+action_steps must be SAFETY steps only (do not pay, do not click links, do not call numbers given in the message,
+contact the real organisation through its official website/branch/helpline, report on 1930 or cybercrime.gov.in).
+NEVER repeat a suspicious link, phone number or UPI ID as something to use - only mention it inside red_flags.
+
+Return your answer by calling the explain_document tool. If tools are not available, respond with ONLY a single
+JSON object (no markdown) with these fields:
 {
   "doc_type": one of ["utility_bill","government_notice","scholarship","bank_kyc","legal_police","tax","health","insurance","land_property","ration_welfare","education","employment","sms_message","other"],
-  "title": short title of the document (target language),
+  "headline": see rules (target language),
+  "title": short formal name of the document (target language),
   "issued_by": who sent it, as written (keep proper nouns as-is),
-  "summary": 2-4 very simple sentences: what this paper is and what it means for the reader (target language),
+  "summary": see rules (target language),
+  "next_step": see rules (target language),
   "urgency": one of ["low","medium","high"],
-  "key_points": [up to 5 short simple points] (target language),
+  "key_points": [short points] (target language),
   "amounts": [{"label": what the money is for (target language), "value": amount exactly as written}],
   "deadlines": [{"label": what must happen (target language), "date": "YYYY-MM-DD" or null, "text": date as written}],
-  "action_steps": [ordered simple steps the reader should take next] (target language),
+  "action_steps": [ordered simple steps] (target language),
   "documents_needed": [documents/items to keep ready] (target language),
-  "contact": how/where to get official help, only if present in the document or a well-known official helpline (target language),
+  "contact": official place/helpline to get help, only from the document or a well-known official helpline (target language),
   "scam_risk": one of ["low","medium","high"],
   "red_flags": [specific suspicious things found, empty if none] (target language),
-  "safety_advice": one sentence of safety advice relevant to this document (target language),
+  "safety_advice": one short sentence (target language),
   "glossary": [{"term": difficult word from the document, "meaning": simple meaning (target language)}],
   "original_language": language the document is written in (English name),
   "original_text": faithful transcription of the document's important text, in its original language, max 1500 characters
@@ -93,6 +107,34 @@ at most 6 sentences. If the document does not contain the answer, say so honestl
 Never ask for or encourage sharing OTPs, PINs or passwords. Reply in {lang}, in its native script, plain text only."""
 
 
+_STR = {"type": "string"}
+_STRS = {"type": "array", "items": {"type": "string"}}
+EXPLAIN_TOOL = {"toolSpec": {
+    "name": "explain_document",
+    "description": "Return the plain-language explanation of the citizen's document.",
+    "inputSchema": {"json": {
+        "type": "object",
+        "properties": {
+            "doc_type": {"type": "string", "enum": ["utility_bill", "government_notice", "scholarship", "bank_kyc",
+                         "legal_police", "tax", "health", "insurance", "land_property", "ration_welfare",
+                         "education", "employment", "sms_message", "other"]},
+            "headline": _STR, "title": _STR, "issued_by": _STR, "summary": _STR, "next_step": _STR,
+            "urgency": {"type": "string", "enum": ["low", "medium", "high"]},
+            "key_points": _STRS,
+            "amounts": {"type": "array", "items": {"type": "object", "properties": {"label": _STR, "value": _STR}}},
+            "deadlines": {"type": "array", "items": {"type": "object", "properties": {
+                "label": _STR, "date": {"type": "string", "description": "YYYY-MM-DD, or empty if unknown"}, "text": _STR}}},
+            "action_steps": _STRS, "documents_needed": _STRS, "contact": _STR,
+            "scam_risk": {"type": "string", "enum": ["low", "medium", "high"]},
+            "red_flags": _STRS, "safety_advice": _STR,
+            "glossary": {"type": "array", "items": {"type": "object", "properties": {"term": _STR, "meaning": _STR}}},
+            "original_language": _STR, "original_text": _STR,
+        },
+        "required": ["doc_type", "headline", "summary", "next_step", "urgency", "scam_risk", "action_steps"],
+    }},
+}}
+
+
 # --------------------------------------------------------------------------- helpers
 
 def _resp(status, body, headers=None):
@@ -104,6 +146,7 @@ def _resp(status, body, headers=None):
 
 def _parse_json(text):
     text = text.strip()
+    text = re.sub(r",\s*([}\]])", r"\1", text)  # trailing commas
     text = re.sub(r"^```(?:json)?", "", text).strip()
     text = re.sub(r"```$", "", text).strip()
     try:
@@ -125,18 +168,47 @@ def _converse(system, content, max_tokens=2500, temperature=0.2):
     return "".join(b.get("text", "") for b in resp["output"]["message"]["content"])
 
 
+def _structured(system, content):
+    """Ask for the explanation via forced tool use (valid JSON by construction); fall back to text JSON + one repair."""
+    client = _client("bedrock-runtime", BEDROCK_REGION)
+    try:
+        resp = client.converse(
+            modelId=MODEL_ID, system=[{"text": system}], messages=[{"role": "user", "content": content}],
+            inferenceConfig={"maxTokens": 3000, "temperature": 0.1},
+            toolConfig={"tools": [EXPLAIN_TOOL], "toolChoice": {"tool": {"name": "explain_document"}}},
+        )
+        for block in resp["output"]["message"]["content"]:
+            if "toolUse" in block and isinstance(block["toolUse"].get("input"), dict):
+                return block["toolUse"]["input"]
+        text = "".join(b.get("text", "") for b in resp["output"]["message"]["content"])
+    except Exception as e:  # model/region without tool support -> plain JSON mode
+        print("tool mode failed, falling back:", repr(e)[:300])
+        text = _converse(system, content, max_tokens=3000, temperature=0.1)
+    try:
+        return _parse_json(text)
+    except Exception:
+        print("repairing model output:", text[:1500])
+        fixed = _converse("You fix broken JSON. Output only the corrected JSON object, nothing else.",
+                          [{"text": text[:12000]}], max_tokens=3000, temperature=0)
+        return _parse_json(fixed)
+
+
 def _normalise(result):
     """Make sure the frontend always receives every field with the right type."""
     list_fields = ["key_points", "amounts", "deadlines", "action_steps", "documents_needed", "red_flags", "glossary"]
     for f in list_fields:
         v = result.get(f)
         result[f] = v if isinstance(v, list) else ([] if v in (None, "") else [v])
-    for f in ["doc_type", "title", "issued_by", "summary", "contact", "safety_advice", "original_language", "original_text"]:
+    for f in ["doc_type", "headline", "title", "issued_by", "summary", "next_step", "contact", "safety_advice", "original_language", "original_text"]:
         v = result.get(f)
         result[f] = "" if v is None else str(v)
     for f in ["urgency", "scam_risk"]:
         v = str(result.get(f, "low")).lower()
         result[f] = v if v in ("low", "medium", "high") else "medium"
+    if not result["headline"]:
+        result["headline"] = result["title"]
+    if not result["title"]:
+        result["title"] = result["headline"]
     for d in result["deadlines"]:
         if isinstance(d, dict) and d.get("date") and not re.match(r"^\d{4}-\d{2}-\d{2}$", str(d["date"])):
             d["date"] = None
@@ -188,13 +260,14 @@ def explain(body):
             content.append({"image": {"format": fmt, "source": {"bytes": raw}}})
     if text:
         content.append({"text": f"Document text (pasted by user):\n{text}"})
-    content.append({"text": f"Target language: {lang_name}. Explain this document now. Return only the JSON object."})
+    content.append({"text": f"Target language: {lang_name}. Explain this document now."})
 
-    raw_out = _converse(EXPLAIN_SYSTEM, content)
     try:
-        result = _normalise(_parse_json(raw_out))
-    except Exception:
-        print("unparseable model output:", raw_out[:2000])
+        result = _normalise(_structured(EXPLAIN_SYSTEM, content))
+    except Exception as e:
+        if "AccessDenied" in str(e) or "Throttl" in str(e):
+            raise
+        print("explain failed:", repr(e)[:500])
         return _resp(502, {"error": "Could not read this document clearly. Please try a sharper photo."})
     result["language"] = lang
     _bump_stats(result.get("doc_type"), lang)

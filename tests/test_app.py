@@ -50,6 +50,30 @@ def test_explain_normalises_model_output():
     assert "image" in content[0] and "Tamil" in content[-1]["text"]
 
 
+class FakeToolBedrock:
+    def __init__(self):
+        self.calls = []
+
+    def converse(self, **kw):
+        self.calls.append(kw)
+        return {"output": {"message": {"content": [{"toolUse": {"name": "explain_document", "input": {
+            "headline": "H", "summary": "S", "scam_risk": "high", "urgency": "low", "action_steps": ["a"]}}}]}}}
+
+
+def test_explain_uses_forced_tool_output():
+    fake = FakeToolBedrock()
+    app._clients[("bedrock-runtime", app.BEDROCK_REGION)] = fake
+    status, r = call("POST", "/api/explain", {"language": "en", "text": "hello"})
+    assert status == 200 and r["headline"] == "H" and r["title"] == "H" and r["next_step"] == ""
+    assert fake.calls[0]["toolConfig"]["toolChoice"] == {"tool": {"name": "explain_document"}}
+
+
+def test_explain_repairs_trailing_commas():
+    with_model('{"headline": "x", "action_steps": ["a", "b",],}')
+    status, r = call("POST", "/api/explain", {"language": "en", "text": "hello"})
+    assert status == 200 and r["action_steps"] == ["a", "b"]
+
+
 def test_explain_pdf_uses_document_block():
     fake = with_model('{"title": "x"}')
     call("POST", "/api/explain", {"language": "hi", "files": [{"type": "application/pdf", "data": IMG}]})

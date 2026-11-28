@@ -44,6 +44,10 @@ What happens today: people queue at the office, pay an agent or "cyber-café wal
 7. **💬 Ask follow-up questions** by typing or *speaking* ("Can I pay in instalments?").
 8. **🟢 Share on WhatsApp**: sends the simplified explanation and a link to a son, daughter or neighbour who can help.
 9. **📖 Difficult words** explained (e.g. *Aadhaar seeding* = linking Aadhaar to the bank so government money comes directly).
+10. **🗂️ My papers**: every explained paper is saved on the phone with an "upcoming deadlines" list. Nothing is stored on our servers.
+11. **One-tap language switch, Save as PDF, Copy and Large-text mode**, for the elderly and for sharing with offices.
+
+Every answer opens with a **verdict** (Looks genuine / Be careful / Likely a scam), a one-line **headline** and a single **"Do this next"** action, so the essentials take five seconds to read.
 
 <table style="border:0"><tr>
 <td style="border:0;background:#fff"><img src="../deliverables/screenshots/2-electricity-hindi.png" style="width:100%"><br><small>Electricity notice explained in Hindi</small></td>

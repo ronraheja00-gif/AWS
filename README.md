@@ -11,10 +11,16 @@ Kagaz Saathi is a mobile web app. Take a photo of an electricity notice, scholar
 - money owed or due, **step-by-step actions** and a **documents checklist**
 - a **scam check** (digital-arrest, fake KYC and fake disconnection notices) with a one-tap call to **1930**
 - **voice follow-up questions** and **WhatsApp sharing** with family
+- **My papers** history with upcoming deadlines (stored only on the device), one-tap language switch, Save as PDF, Copy and large-text mode
+- drag-and-drop / Ctrl+V paste on desktop, camera capture on mobile
+
+**Live:** https://dq7yka1tc1ogl.cloudfront.net
 
 | Home | Explanation (Hindi) | Scam warning |
 |---|---|---|
 | ![](deliverables/screenshots/1-home.png) | ![](deliverables/screenshots/2-electricity-hindi.png) | ![](deliverables/screenshots/3-scam-hindi.png) |
+
+![Desktop](deliverables/screenshots/desktop-scam.png)
 
 ## Architecture
 
@@ -50,7 +56,7 @@ deliverables/          PDFs, architecture diagram, screenshots for submission
    ```
 5. It prints `Live prototype URL: https://xxxx.cloudfront.net`. Wait 3-5 minutes for CloudFront, open it on your phone and tap a sample.
 
-To update after a code change, run `git pull && ./deploy.sh`. To delete everything: `sam delete --stack-name kagaz-saathi --region ap-south-1` (empty the S3 bucket first).
+To update the live site after a code change, open CloudShell and run `cd kagaz-saathi && git pull && ./deploy.sh`. To delete everything: `sam delete --stack-name kagaz-saathi --region ap-south-1` (empty the S3 bucket first).
 
 ## Run locally
 

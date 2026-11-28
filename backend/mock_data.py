@@ -6,6 +6,8 @@ SAMPLES = {
     "electricity": {
         "en": {
             "doc_type": "utility_bill",
+            "headline": 'Pay Rs. 2,340 by 12 Dec or power gets cut',
+            "next_step": 'Pay Rs. 2,340 before 12 December using the official app, website or office.',
             "title": "Electricity disconnection notice",
             "issued_by": "Nagar Vidyut Vitaran Nigam Ltd., Sub-Division Pune East",
             "summary": "Your electricity bill of Rs. 2,340 for September and October is not paid. If you do not pay by 12 December 2026, the company can cut your power connection. Paying on time avoids an extra reconnection charge of Rs. 250.",
@@ -35,6 +37,8 @@ SAMPLES = {
         },
         "hi": {
             "doc_type": "utility_bill",
+            "headline": '12 दिसंबर तक ₹2,340 भरें, वरना बिजली कटेगी',
+            "next_step": '12 दिसंबर से पहले ₹2,340 सरकारी ऐप, वेबसाइट या दफ़्तर से भरें।',
             "title": "बिजली कनेक्शन काटने का नोटिस",
             "issued_by": "Nagar Vidyut Vitaran Nigam Ltd., Sub-Division Pune East",
             "summary": "आपका सितंबर और अक्टूबर का ₹2,340 का बिजली बिल जमा नहीं हुआ है। अगर आप 12 दिसंबर 2026 तक पैसे नहीं भरते, तो कंपनी आपकी बिजली काट सकती है। समय पर भरने से ₹250 का दोबारा जोड़ने का चार्ज नहीं लगेगा।",
@@ -66,6 +70,8 @@ SAMPLES = {
     "scholarship": {
         "en": {
             "doc_type": "scholarship",
+            "headline": 'Fix 2 things in your scholarship form by 15 Dec',
+            "next_step": 'Get a new income certificate and link Aadhaar to your bank account.',
             "title": "Scholarship application sent back for correction",
             "issued_by": "Directorate of Social Welfare - Post-Matric Scholarship Cell",
             "summary": "Your scholarship form is NOT rejected - it has been sent back because two things need fixing. Your income certificate is too old, and your bank account is not linked with Aadhaar. Fix both and submit again by 15 December 2026, otherwise you may miss this year's scholarship.",
@@ -96,6 +102,8 @@ SAMPLES = {
         },
         "hi": {
             "doc_type": "scholarship",
+            "headline": '15 दिसंबर तक छात्रवृत्ति फ़ॉर्म की 2 गलतियाँ ठीक करें',
+            "next_step": 'नया आय प्रमाण पत्र बनवाएँ और बैंक खाते को आधार से जोड़ें।',
             "title": "छात्रवृत्ति फ़ॉर्म सुधार के लिए वापस भेजा गया",
             "issued_by": "Directorate of Social Welfare - Post-Matric Scholarship Cell",
             "summary": "आपका छात्रवृत्ति फ़ॉर्म रद्द नहीं हुआ है - इसे दो गलतियाँ ठीक करने के लिए वापस भेजा गया है। आपका आय प्रमाण पत्र पुराना है, और आपका बैंक खाता आधार से जुड़ा नहीं है। दोनों ठीक करके 15 दिसंबर 2026 तक दोबारा जमा करें, नहीं तो इस साल की छात्रवृत्ति छूट सकती है।",
@@ -128,6 +136,8 @@ SAMPLES = {
     "scam": {
         "en": {
             "doc_type": "legal_police",
+            "headline": 'This is a SCAM - do not pay',
+            "next_step": 'Do not pay or call. Report it on 1930 or cybercrime.gov.in.',
             "title": "Fake 'Cyber Crime' arrest notice - likely a SCAM",
             "issued_by": "Claims to be 'Central Cyber Crime Investigation Bureau, Mumbai'",
             "summary": "This paper says your Aadhaar is linked to money laundering and asks you to pay Rs. 49,999 to a UPI ID to avoid 'digital arrest'. This is a very common scam. Real police never arrest anyone on a video call and never ask for money to close a case. Do not pay and do not call the number.",
@@ -164,6 +174,8 @@ SAMPLES = {
         },
         "hi": {
             "doc_type": "legal_police",
+            "headline": 'यह धोखा (SCAM) है - पैसे न भेजें',
+            "next_step": 'पैसे न भेजें, फ़ोन न करें। 1930 या cybercrime.gov.in पर शिकायत करें।',
             "title": "नकली 'साइबर क्राइम' गिरफ़्तारी नोटिस - यह धोखा (SCAM) है",
             "issued_by": "खुद को 'Central Cyber Crime Investigation Bureau, Mumbai' बताता है",
             "summary": "इस कागज़ में लिखा है कि आपका आधार मनी लॉन्ड्रिंग से जुड़ा है और 'डिजिटल अरेस्ट' से बचने के लिए ₹49,999 एक UPI ID पर भेजें। यह बहुत आम धोखा है। असली पुलिस कभी वीडियो कॉल पर गिरफ़्तार नहीं करती और केस बंद करने के लिए पैसे नहीं माँगती। पैसे न भेजें और उस नंबर पर फ़ोन न करें।",
