@@ -1,13 +1,13 @@
 # Kagaz Saathi: Demo Video Script
 
-**Final video:** `Kagaz_Saathi_Demo_Video.mp4`: 1920×1080, 2:22, narrated. Recorded on the redesigned web app.
+**Final video:** `Kagaz_Saathi_Demo_Video.mp4`: 1920×1080, 2:18, narrated. Recorded on the redesigned web app.
 **Live prototype:** {{LIVE_URL}}
 
 | Scene | Narration |
 |---|---|
 | Hook: three real-looking notices | Every month, millions of Indian families receive official papers. Electricity notices. Scholarship decisions. Bank letters. Even police notices. Most are written in difficult, official English, and only about one in ten Indians speaks English. |
-| Problem: 1 in 10 speak English, missed deadlines, digital-arrest scams | So people pay an agent to read their own letters. They miss deadlines, lose scholarships, and get their power cut. And fake digital arrest notices are cheating families out of their savings. |
-| Home page and live jargon → plain-words demo | Meet Kaagaz Saathi. Just open the link. No app, no login. It turns legal jargon into plain words, in twelve Indian languages. |
+| Problem, with MHA cyber-fraud data | So people pay an agent to read their own letters. They miss deadlines, lose scholarships, and get their power cut. And criminals exploit the confusion. In twenty twenty four alone, Indians lost over twenty two thousand crore rupees to cyber fraud, including more than one lakh digital arrest scams. |
+| Who it is for, home page, impact band, live jargon demo | Meet Kaagaz Saathi, built for daily wage workers, farmers, elderly parents and first generation students. Just open the link. No app, no login. It turns legal jargon into plain words, in twelve Indian languages. |
 | Electricity notice: verdict, headline, do this next, countdown, checklist | Add a photo of the paper. In seconds, you get a verdict, a one line headline, and the one thing to do next. The deadline, with a live countdown. The amount. And the steps, as a checklist you can tick off. |
 | USP 1: Write my reply (letter drafted in one tap) | And here is what makes Kaagaz Saathi different. Understanding a notice is only half the problem. You still have to respond. With one tap, Kaagaz Saathi writes the formal letter for you. Asking for instalments, disputing a bill you already paid, or requesting a correction, with your own reference numbers, ready to print or share. |
 | USP 2: Scam X-ray on a fake police notice, call 1930, complaint letter | Now, a scary police notice. Kaagaz Saathi immediately says: likely a scam. And Scam X-ray shows the evidence. Every link, phone number and UPI ID is checked. Official ones in green, suspicious ones in red. Tap any of them to see why. One tap calls nineteen thirty, the national cyber fraud helpline. Another writes your police complaint. |

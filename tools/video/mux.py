@@ -1,6 +1,7 @@
 """Mix narration clips at scene marks and mux with the recorded video.
 Usage: python3 tools/video/mux.py <video.webm> <marks.json> <clipsDir> <out.mp4> [trimStartSec]"""
 import json
+import os
 import subprocess
 import sys
 
@@ -16,7 +17,7 @@ for i, m in enumerate(marks):
 mix = "".join(f"[a{i}]" for i in range(len(marks)))
 filt.append(f"{mix}amix=inputs={len(marks)}:normalize=0,loudnorm=I=-16:TP=-1.5[aout]")
 args += ["-filter_complex", ";".join(filt), "-map", "0:v", "-map", "[aout]",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
-         "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-shortest", "-movflags", "+faststart", out]
+         "-c:v", "libx264", "-preset", "slow", "-crf", os.environ.get("CRF", "28"), "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", "30",
+         "-c:a", "aac", "-b:a", "96k", "-ac", "2", "-shortest", "-movflags", "+faststart", out]
 subprocess.run(args, check=True)
 print("wrote", out)

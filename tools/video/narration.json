@@ -1,12 +1,53 @@
 [
- {"id":"hook","text":"Every month, millions of Indian families receive official papers. Electricity notices. Scholarship decisions. Bank letters. Even police notices. Most are written in difficult, official English, and only about one in ten Indians speaks English."},
- {"id":"problem","text":"So people pay an agent to read their own letters. They miss deadlines, lose scholarships, and get their power cut. And fake digital arrest notices are cheating families out of their savings."},
- {"id":"intro","text":"Meet Kaagaz Saathi. Just open the link. No app, no login. It turns legal jargon into plain words, in twelve Indian languages."},
- {"id":"explain","text":"Add a photo of the paper. In seconds, you get a verdict, a one line headline, and the one thing to do next. The deadline, with a live countdown. The amount. And the steps, as a checklist you can tick off."},
- {"id":"reply","text":"And here is what makes Kaagaz Saathi different. Understanding a notice is only half the problem. You still have to respond. With one tap, Kaagaz Saathi writes the formal letter for you. Asking for instalments, disputing a bill you already paid, or requesting a correction, with your own reference numbers, ready to print or share."},
- {"id":"scam","text":"Now, a scary police notice. Kaagaz Saathi immediately says: likely a scam. And Scam X-ray shows the evidence. Every link, phone number and UPI ID is checked. Official ones in green, suspicious ones in red. Tap any of them to see why. One tap calls nineteen thirty, the national cyber fraud helpline. Another writes your police complaint."},
- {"id":"hindi","text":"Prefer Hindi? Switch the language, and the whole explanation changes. Listen to it, ask questions by voice, and share it with family on WhatsApp."},
- {"id":"aws","text":"Kaagaz Saathi is fully serverless on A W S. CloudFront and S3 serve the app. API Gateway and Lambda run the logic. Amazon Bedrock, with Amazon Nova, reads the photo, explains it, checks it for fraud, and drafts your reply. Amazon Polly gives it a natural Indian voice. DynamoDB stores share links that expire automatically. And your photo is never stored."},
- {"id":"close","text":"Kaagaz Saathi. More than a translator. Cheaper than an agent. So nobody misses a deadline, loses a benefit, or falls for a scam again."},
- {"id":"tagline","text":"हर कागज़, आपकी भाषा में।","voice":"hf_alpha","lang":"hi"}
+ {
+  "id": "hook",
+  "text": "Every month, millions of Indian families receive official papers. Electricity notices. Scholarship decisions. Bank letters. Even police notices. Most are written in difficult, official English, and only about one in ten Indians speaks English.",
+  "speed": 1.2
+ },
+ {
+  "id": "problem",
+  "text": "So people pay an agent to read their own letters. They miss deadlines, lose scholarships, and get their power cut. And criminals exploit the confusion. In twenty twenty four alone, Indians lost over twenty two thousand crore rupees to cyber fraud, including more than one lakh digital arrest scams.",
+  "speed": 1.2
+ },
+ {
+  "id": "intro",
+  "text": "Meet Kaagaz Saathi, built for daily wage workers, farmers, elderly parents and first generation students. Just open the link. No app, no login. It turns legal jargon into plain words, in twelve Indian languages.",
+  "speed": 1.2
+ },
+ {
+  "id": "explain",
+  "text": "Add a photo of the paper. In seconds, you get a verdict, a one line headline, and the one thing to do next. The deadline, with a live countdown. The amount. And the steps, as a checklist you can tick off.",
+  "speed": 1.2
+ },
+ {
+  "id": "reply",
+  "text": "And here is what makes Kaagaz Saathi different. Understanding a notice is only half the problem. You still have to respond. With one tap, Kaagaz Saathi writes the formal letter for you. Asking for instalments, disputing a bill you already paid, or requesting a correction, with your own reference numbers, ready to print or share.",
+  "speed": 1.2
+ },
+ {
+  "id": "scam",
+  "text": "Now, a scary police notice. Kaagaz Saathi immediately says: likely a scam. And Scam X-ray shows the evidence. Every link, phone number and UPI ID is checked. Official ones in green, suspicious ones in red. Tap any of them to see why. One tap calls nineteen thirty, the national cyber fraud helpline. Another writes your police complaint.",
+  "speed": 1.2
+ },
+ {
+  "id": "hindi",
+  "text": "Prefer Hindi? Switch the language, and the whole explanation changes. Listen to it, ask questions by voice, and share it with family on WhatsApp.",
+  "speed": 1.2
+ },
+ {
+  "id": "aws",
+  "text": "Kaagaz Saathi is fully serverless on A W S. CloudFront and S3 serve the app. API Gateway and Lambda run the logic. Amazon Bedrock, with Amazon Nova, reads the photo, explains it, checks it for fraud, and drafts your reply. Amazon Polly gives it a natural Indian voice. DynamoDB stores share links that expire automatically. And your photo is never stored.",
+  "speed": 1.2
+ },
+ {
+  "id": "close",
+  "text": "Kaagaz Saathi. More than a translator. Cheaper than an agent. So nobody misses a deadline, loses a benefit, or falls for a scam again.",
+  "speed": 1.2
+ },
+ {
+  "id": "tagline",
+  "text": "हर कागज़, आपकी भाषा में।",
+  "voice": "hf_alpha",
+  "lang": "hi"
+ }
 ]

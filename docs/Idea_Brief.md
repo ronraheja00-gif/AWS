@@ -19,7 +19,15 @@ But they are written in **dense legal-administrative English or formal Hindi**, 
 
 What happens today: people queue at the office, pay an agent or "cyber-café wala" to read it, ask a relative in another city over the phone, or simply ignore it. They miss deadlines and lose money, power connections and scholarships.
 
-**And criminals exploit exactly this confusion.** Fake "police/CBI digital-arrest" notices, fake electricity-disconnection SMSes and fake KYC letters look official and work because people cannot judge them. "Digital arrest" scams became so common that the Prime Minister warned the nation about them in *Mann Ki Baat* (October 2024), and the government runs the **1930** cyber-fraud helpline for these cases.
+**And criminals exploit exactly this confusion.** Fake "police/CBI digital-arrest" notices, fake electricity-disconnection SMSes and fake KYC letters look official and work because people cannot judge them.
+
+| The scale, from Government of India data given to Parliament | |
+|---|---|
+| Lost by Indian citizens to cyber fraud in **2024** | **₹22,845 crore**, up ~206% from ₹7,465 crore in 2023 |
+| Cyber financial-fraud incidents reported in 2024 (NCRP + CFCFRMS) | **36.37 lakh** |
+| "Digital arrest" scam cases in 2024 | **1,23,672**, with ~₹1,935 crore lost |
+
+The Prime Minister warned the nation about "digital arrest" scams in *Mann Ki Baat* (October 2024). Most of these frauds begin with exactly what Kagaz Saathi reads: an official-looking notice, letter or message that the victim cannot verify.
 
 ## 2. Who it is for
 
@@ -103,4 +111,4 @@ Phone browser → **Amazon CloudFront** (one HTTPS URL, India edges) → **S3** 
 
 *Kagaz Saathi gives guidance, not legal advice. It always points users to the official issuing office and the 1930 helpline.*
 
-**Sources:** Census of India 2011 (C-17 bilingualism/trilingualism tables: ~10.6% English speakers); NSO, *Household Social Consumption: Education*, NSS 75th round 2017-18 (literacy 77.7%, age 7+); Mann Ki Baat, 27 October 2024 (digital-arrest warning); National Cyber Crime Reporting Portal (cybercrime.gov.in) and helpline 1930.
+**Sources:** Ministry of Home Affairs replies in the Lok Sabha (2025) on cyber-fraud losses and digital-arrest cases, as reported by [Scroll](https://scroll.in/latest/1084796/indians-lost-rs-22845-crore-to-cyber-fraud-in-2024-a-206-rise-from-previous-year-centre), [YourStory](https://yourstory.com/2025/07/citizens-lost-over-rs-22845-cr-to-cyber-criminals-in-2024) and [Inc42](https://inc42.com/buzz/indians-lost-inr-1935-cr-to-digital-arrest-scams-in-2024-govt); Census of India 2011 (C-17 bilingualism/trilingualism tables: ~10.6% English speakers); NSO, *Household Social Consumption: Education*, NSS 75th round 2017-18 (literacy 77.7%, age 7+); Mann Ki Baat, 27 October 2024 (digital-arrest warning); National Cyber Crime Reporting Portal (cybercrime.gov.in) and helpline 1930.

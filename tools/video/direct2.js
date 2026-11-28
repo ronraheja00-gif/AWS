@@ -23,18 +23,19 @@ const img = (p) => "data:image/" + (p.endsWith(".png") ? "png" : "jpeg") + ";bas
         #__ov .stats div{padding:34px 28px;border-left:1px solid #e6e6e6;opacity:0;transform:translateY(14px);transition:.7s}#__ov .stats div:first-child{border-left:0;padding-left:0}
         #__ov .stats div.in{opacity:1;transform:none}#__ov .stats b{display:block;font-weight:300;font-size:44px;line-height:1.1;margin-bottom:10px}#__ov .stats b.r{color:#c8102e}
         #__ov .stats span{font-size:16px;color:#3a3a3a;line-height:1.5}#__ov .arch{width:1160px;border:1px solid #e6e6e6}
-        #tabs,#replyCard,#letterOut,.demo,.facts,.samples{scroll-margin-top:100px}.__flash{animation:__fl .7s}@keyframes __fl{0%{box-shadow:0 0 0 0 rgba(200,16,46,.6)}100%{box-shadow:0 0 0 18px rgba(200,16,46,0)}}`;
+        #tabs,#replyCard,#letterOut,.demo,.scale,.facts,.samples{scroll-margin-top:100px}.__flash{animation:__fl .7s}@keyframes __fl{0%{box-shadow:0 0 0 0 rgba(200,16,46,.6)}100%{box-shadow:0 0 0 18px rgba(200,16,46,0)}}`;
       document.head.appendChild(st);
       const ov = document.createElement("div"); ov.id = "__ov"; document.body.appendChild(ov);
     });
     window.__ov = (html) => { const o = document.getElementById("__ov"); if (html === null) { o.classList.remove("on"); return; } o.innerHTML = html; requestAnimationFrame(() => o.classList.add("on")); };
   });
-  await ctx.route("**/api/explain", async (r) => { await new Promise((x) => setTimeout(x, 2200)); r.continue(); });
-  await ctx.route("**/api/draft", async (r) => { await new Promise((x) => setTimeout(x, 1200)); r.continue(); });
+  await ctx.route("**/api/explain", async (r) => { await new Promise((x) => setTimeout(x, 1500)); r.continue(); });
+  await ctx.route("**/api/draft", async (r) => { await new Promise((x) => setTimeout(x, 800)); r.continue(); });
 
   const page = await ctx.newPage();
   const t0 = Date.now(); const marks = [];
-  const sleep = (ms) => page.waitForTimeout(ms);
+  const PACE = +(process.env.PACE || 1);  // <1 = faster on-screen actions
+  const sleep = (ms) => page.waitForTimeout(ms * PACE);
   await page.goto(appUrl);
   await page.waitForSelector("#explainBtn");
   await page.evaluate(() => document.fonts.ready);
@@ -42,7 +43,7 @@ const img = (p) => "data:image/" + (p.endsWith(".png") ? "png" : "jpeg") + ";bas
   async function scene(id, actions, pad = 700) {
     const start = Date.now(); marks.push({ id, at: (start - t0) / 1000 });
     if (actions) await actions();
-    const left = start + dur[id] * 1000 + pad - Date.now(); if (left > 0) await sleep(left);
+    const left = start + dur[id] * 1000 + pad - Date.now(); if (left > 0) await page.waitForTimeout(left);  // never paced: wait for the voice
   }
   const ov = (html) => page.evaluate((h) => window.__ov(h), html);
   const click = (sel) => page.evaluate((s) => { const e = document.querySelector(s); e.classList.add("__flash"); setTimeout(() => e.classList.remove("__flash"), 800); e.click(); }, sel);
@@ -57,15 +58,16 @@ const img = (p) => "data:image/" + (p.endsWith(".png") ? "png" : "jpeg") + ";bas
   // ---- 2. problem
   await scene("problem", async () => {
     await ov(`<p class="k">The problem</p><h1>The cost of <em>not understanding</em>.</h1><div class="stats">
-      <div><b>~1 in 10</b><span>Indians speak English (Census 2011), yet most notices are in English.</span></div>
       <div><b>Missed dates</b><span>Power cuts, lost scholarships, agents paid to read your own letter.</span></div>
-      <div><b class="r">“Digital arrest”</b><span>Fake official notices cheating families of their savings.</span></div></div>`);
-    for (const [i, w] of [[0, 700], [1, 3600], [2, 3400]]) { await sleep(w); await page.evaluate((n) => document.querySelectorAll("#__ov .stats div")[n].classList.add("in"), i); }
+      <div><b class="r">₹22,845 cr</b><span>lost by Indians to cyber fraud in 2024 (MHA data in Parliament).</span></div>
+      <div><b class="r">1,23,672</b><span>“digital arrest” scam cases in 2024.</span></div></div>`);
+    for (const [i, w] of [[0, 700], [1, 6800], [2, 4200]]) { await sleep(w); await page.evaluate((n) => document.querySelectorAll("#__ov .stats div")[n].classList.add("in"), i); }
   }, 500);
   // ---- 3. intro: home + live demo
   await scene("intro", async () => {
-    await ov(null); await sleep(3600);
-    await scrollTo(".demo", "start"); await sleep(2600);
+    await ov(null); await sleep(3200);
+    await scrollTo(".scale", "start"); await sleep(5200);
+    await scrollTo(".demo", "start"); await sleep(2400);
     await page.evaluate(() => document.querySelectorAll(".demo-tab")[2].click());
   });
   // ---- 4. explain electricity

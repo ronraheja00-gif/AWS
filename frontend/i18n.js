@@ -7,6 +7,7 @@ window.SPEECH_LOCALES = { hi: "hi-IN", en: "en-IN", mr: "mr-IN", bn: "bn-IN", ta
 
 window.I18N = {
   en: {
+    scaleKicker: "Why this matters", sc1: "lost by Indians to cyber fraud in 2024, three times the year before", sc2: "\"digital arrest\" scam cases in 2024", sc3: "Indians speak English, the language of most official notices",
     demoKicker: "See it work", demoTitle: "From <em>legal jargon</em> to plain words.",
     uspKicker: "Only on Kagaz Saathi", uspTitle: "Don't just understand it. <em>Answer</em> it.",
     uspSub: "One tap writes the formal letter your situation needs: more time to pay, a correction, \"I already paid\", or a ready-to-file scam complaint. In your language, with your reference numbers filled in.",
@@ -57,6 +58,7 @@ window.I18N = {
     errPdf: "PDF too large (max 3 MB)", maxPages: "Up to 3 pages",
   },
   hi: {
+    scaleKicker: "यह क्यों ज़रूरी है", sc1: "2024 में भारतीयों ने साइबर धोखे में गँवाए, पिछले साल से तीन गुना", sc2: "2024 में \"डिजिटल अरेस्ट\" धोखे के मामले", sc3: "भारतीय अंग्रेज़ी बोलते हैं, जबकि ज़्यादातर सरकारी नोटिस अंग्रेज़ी में होते हैं",
     demoKicker: "देखें कैसे काम करता है", demoTitle: "<em>कानूनी भाषा</em> से आसान शब्दों तक।",
     uspKicker: "सिर्फ़ कागज़ साथी पर", uspTitle: "सिर्फ़ समझें नहीं, <em>जवाब</em> भी दें।",
     uspSub: "एक टैप में ज़रूरी चिट्ठी तैयार: पैसे भरने का समय, सुधार की माँग, \"मैं भर चुका हूँ\", या धोखे की शिकायत। आपकी भाषा में, आपके नंबरों के साथ।",

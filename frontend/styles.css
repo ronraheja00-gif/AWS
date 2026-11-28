@@ -295,6 +295,16 @@ pre { white-space: pre-wrap; font: .9rem/1.8 ui-monospace, Menlo, monospace; bac
 }
 
 
+/* ---------------------------------------------------------- scale band */
+.scale { margin-top: 120px; }
+.scale-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.scale-grid > div { padding: 40px 32px 44px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.scale-grid > div:first-child { border-left: 0; padding-left: 0; }
+.scale-n { font-size: clamp(2.4rem, 4.6vw, 3.8rem); font-weight: 300; line-height: 1; letter-spacing: -.02em; color: var(--red); font-variant-numeric: lining-nums; }
+.scale-t { color: var(--ink-2); font-size: 1.05rem; line-height: 1.6; max-width: 22em; }
+.scale-src { margin-top: 16px; font-size: .58rem; }
+@media (max-width: 959px) { .scale { margin-top: 80px; } .scale-grid { grid-template-columns: 1fr; } .scale-grid > div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding: 26px 0; } .scale-grid > div:first-child { border-top: 0; } }
+
 /* ---------------------------------------------------------- showcase sections */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
