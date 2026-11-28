@@ -1,0 +1,85 @@
+# Kagaz Saathi (कागज़ साथी)
+### Snap any official paper. Understand it in your own language. Know what to do next, and don't get scammed.
+
+**Campus to Cloud Hackathon sponsored by AWS · Techfest 2026-27**
+
+**Live prototype:** {{LIVE_URL}}  ·  **Code:** {{REPO_URL}}
+
+---
+
+## 1. The problem
+
+Every Indian household regularly receives official paper: electricity disconnection notices, scholarship decisions, bank/KYC letters, ration-card and pension letters, property-tax demands, court and police notices. These papers decide whether the lights stay on, whether a student gets their scholarship, and whether a family keeps its benefits.
+
+But they are written in **dense legal-administrative English or formal Hindi**, full of section numbers, abbreviations ("arrears", "DBT", "Aadhaar seeding", "u/s 56") and hidden deadlines.
+
+- Only about **1 in 10 Indians speak English** at all (Census 2011), yet most notices, bank letters and portal messages are in English.
+- About **1 in 4 Indians aged 7+ cannot read or write** (NSO 2017-18, literacy 77.7%). For them, *any* written notice is a barrier.
+- People who *can* read still get stuck: the question is never "what does this word mean". It is **"What does this mean for me, by when, and what exactly do I do?"**
+
+What happens today: people queue at the office, pay an agent or "cyber-café wala" to read it, ask a relative in another city over the phone, or simply ignore it. They miss deadlines and lose money, power connections and scholarships.
+
+**And criminals exploit exactly this confusion.** Fake "police/CBI digital-arrest" notices, fake electricity-disconnection SMSes and fake KYC letters look official and work because people cannot judge them. "Digital arrest" scams became so common that the Prime Minister warned the nation about them in *Mann Ki Baat* (October 2024), and the government runs the **1930** cyber-fraud helpline for these cases.
+
+## 2. Who it is for
+
+| User | Their everyday paper |
+|---|---|
+| Daily-wage workers, farmers, domestic workers | Electricity/water bills, ration card, PM-KISAN / welfare letters, land records |
+| Elderly citizens and pensioners | Bank/KYC letters, pension life-certificate notices, and the most-targeted group for scams |
+| Students (often first-generation learners) | Scholarship "returned for correction" letters, fee and hostel notices, exam board circulars |
+| Migrant workers | Letters in a language that isn't theirs (a Tamil worker in Pune receiving a Marathi notice) |
+| Their family members | Receive the explanation on WhatsApp and can help from far away |
+
+## 3. The solution
+
+**Kagaz Saathi** is a mobile web app (no install, works on any cheap Android phone browser). You take a photo of the paper, or upload a PDF or paste an SMS, and choose one of **12 Indian languages**. In a few seconds you get:
+
+1. **A 2-4 sentence explanation in simple words**, written like a kind, educated neighbour would explain it.
+2. **🔊 Listen**: the explanation read aloud (Amazon Polly neural Hindi/Indian-English voice; device voice for other languages), so people who cannot read are included too.
+3. **⏰ Deadlines with a countdown** ("15 days left"), plus a one-tap **calendar reminder**.
+4. **💰 Money**: what is owed, penalties, or what you will receive.
+5. **✅ Step-by-step actions**, plus a **📁 checklist of documents** to carry, so the first trip to the office is the only trip.
+6. **⚠️ Scam check**: red-flag detection (personal UPI IDs, "digital arrest", WhatsApp-only contact, 2-hour deadlines, spelling mistakes), with a big red warning and a one-tap call to **1930**.
+7. **💬 Ask follow-up questions** by typing or *speaking* ("Can I pay in instalments?").
+8. **🟢 Share on WhatsApp**: sends the simplified explanation and a link to a son, daughter or neighbour who can help.
+9. **📖 Difficult words** explained (e.g. *Aadhaar seeding* = linking Aadhaar to the bank so government money comes directly).
+
+<table style="border:0"><tr>
+<td style="border:0;background:#fff"><img src="../deliverables/screenshots/2-electricity-hindi.png" style="width:100%"><br><small>Electricity notice explained in Hindi</small></td>
+<td style="border:0;background:#fff"><img src="../deliverables/screenshots/3-scam-hindi.png" style="width:100%"><br><small>Fake "digital arrest" notice caught</small></td>
+<td style="border:0;background:#fff"><img src="../deliverables/screenshots/4-scholarship-english.png" style="width:100%"><br><small>Scholarship letter: what to fix, by when</small></td>
+</tr></table>
+
+**Privacy by design:** the photo is processed once and **never stored**. Only an anonymous counter (document type and language) is kept. Shared links store only the explanation, not the original document, and expire after 30 days. The app never asks for an OTP, PIN or password, and tells users not to share them.
+
+## 4. How it works
+
+Phone browser → **Amazon CloudFront** (one HTTPS URL, India edges) → **S3** (web app) and **API Gateway → AWS Lambda** → **Amazon Bedrock (Amazon Nova Lite, multimodal)**. One model call reads the photo, transcribes it, understands it, translates it into the chosen language, extracts structured dates/amounts/steps and runs the scam check. **Amazon Polly** speaks it. **DynamoDB** stores share links and impact counters. The whole system is serverless, so it costs ~₹0 when idle and scales automatically. *(Details in the Build Summary.)*
+
+## 5. Impact: why it matters
+
+- **Saves lakhs of trips, deadlines and rupees.** A missed electricity deadline means disconnection plus reconnection charges. A missed scholarship correction can mean losing ₹10,000-₹50,000 for the year. Kagaz Saathi turns "I'll get someone to read it next week" into "I know what to do, today".
+- **Stops fraud before money moves.** The moment of greatest risk is when a frightened person is looking at a scary "official" paper. That is exactly when Kagaz Saathi tells them "**STOP - this is a scam, call 1930**".
+- **Inclusion for those excluded by text.** Voice output, 12 languages and voice questions put the 1-in-4 who cannot read, and the 9-in-10 who do not speak English, on equal footing with the system.
+- **Restores dignity and independence.** No more paying an agent ₹50-₹100 or waiting for a relative to read your own letter.
+- **Measurable:** the app counts documents explained by type and language (anonymously), and we will track scam warnings shown, deadlines saved to calendars and WhatsApp shares as impact metrics.
+
+## 6. What makes it new
+
+- Not a translator and not a chatbot. It is an **action engine for official paper**: structured deadlines, money, steps, checklists, reminders and fraud checks, from a single photo.
+- **Scam detection built into everyday document reading**, the place where people actually meet the fraud.
+- **Family-in-the-loop via WhatsApp**, matching how help really works in Indian households.
+- **Voice-first and language-first**: 12 Indian languages including Urdu (right-to-left), with no app install.
+
+## 7. Roadmap
+
+1. **WhatsApp bot** (forward a photo to a number, get the explanation back), for users who never open a browser.
+2. **Offline-tolerant PWA** and an ultra-low-bandwidth mode for 2G areas.
+3. **Partnerships with CSC / Seva Kendras, NGOs and college scholarship cells**, so operators can serve 5x more people per day.
+4. **Verified-source check**: match notice formats and helpline numbers against official directories to strengthen scam detection.
+5. **Anonymous scam-trend dashboard** for cyber-cells: which fake notices are spreading, and where.
+
+*Kagaz Saathi gives guidance, not legal advice. It always points users to the official issuing office and the 1930 helpline.*
+
+**Sources:** Census of India 2011 (C-17 bilingualism/trilingualism tables: ~10.6% English speakers); NSO, *Household Social Consumption: Education*, NSS 75th round 2017-18 (literacy 77.7%, age 7+); Mann Ki Baat, 27 October 2024 (digital-arrest warning); National Cyber Crime Reporting Portal (cybercrime.gov.in) and helpline 1930.

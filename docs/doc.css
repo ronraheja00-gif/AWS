@@ -1,0 +1,7 @@
+body{font-family:"Noto Sans","Noto Sans Devanagari",sans-serif;color:#1d2430;font-size:11pt;line-height:1.5;max-width:780px;margin:0 auto}
+h1{color:#0f5c4d;font-size:24pt;margin:0 0 2px} h3{color:#5b6575;font-weight:600;margin:0 0 10px;font-size:13pt}
+h2{color:#0f5c4d;border-bottom:2px solid #f29e38;padding-bottom:3px;margin-top:20px;font-size:15pt}
+table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:8px 0} th{background:#0f5c4d;color:#fff;text-align:left}
+th,td{border:1px solid #ddd;padding:6px 8px;vertical-align:top} tr:nth-child(even) td{background:#fbf7f0}
+img{max-width:100%} code,pre{background:#f4f1ea;border-radius:6px;font-size:9.5pt} pre{padding:10px;white-space:pre-wrap}
+hr{border:0;border-top:1px solid #ddd} a{color:#137a66} tr{page-break-inside:avoid}

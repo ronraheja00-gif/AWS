@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kagaz Saathi - understand any official paper in your language</title>
+  <meta name="description" content="Take a photo of any government notice, bill, bank or scholarship letter and understand it in your own language, with voice, deadlines, next steps and scam warnings." />
+  <meta name="theme-color" content="#0f5c4d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="logo">क</span>
+      <span><strong>Kagaz Saathi</strong><small data-i18n="tagline">Your friend for official papers</small></span>
+    </a>
+    <button id="uiLangBtn" class="chip" aria-label="Change app language">हिंदी</button>
+  </header>
+
+  <main>
+    <section id="intro" class="hero">
+      <h1 data-i18n="heroTitle">Got an official paper you don't understand?</h1>
+      <p data-i18n="heroSub">Take a photo of any notice, bill, bank, police or scholarship letter. Kagaz Saathi explains it in simple words, in your language - with voice, deadlines, next steps and scam warnings.</p>
+      <p class="counter" id="counter" hidden></p>
+    </section>
+
+    <section id="inputCard" class="card">
+      <label class="field">
+        <span data-i18n="explainIn">Explain in</span>
+        <select id="outLang"></select>
+      </label>
+
+      <div class="upload-row">
+        <label class="big-btn primary">
+          <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
+          <span class="ico">📷</span><span data-i18n="takePhoto">Take photo</span>
+        </label>
+        <label class="big-btn">
+          <input id="fileInput" type="file" accept="image/*,application/pdf" multiple hidden />
+          <span class="ico">🖼️</span><span data-i18n="upload">Upload photo / PDF</span>
+        </label>
+      </div>
+
+      <div id="thumbs" class="thumbs"></div>
+
+      <details id="pasteBox">
+        <summary data-i18n="pasteToggle">Or paste text of an SMS / WhatsApp message</summary>
+        <textarea id="pasteText" rows="4" data-i18n-ph="pastePh" placeholder="Paste the message here..."></textarea>
+      </details>
+
+      <button id="explainBtn" class="cta" disabled><span data-i18n="explainBtn">Explain this paper</span></button>
+
+      <div class="samples">
+        <span data-i18n="trySample">No paper handy? Try a sample:</span>
+        <div class="sample-row">
+          <button class="sample" data-sample="electricity"><img src="samples/electricity.jpg" alt="" /><span data-i18n="sElectric">Electricity notice</span></button>
+          <button class="sample" data-sample="scholarship"><img src="samples/scholarship.jpg" alt="" /><span data-i18n="sScholar">Scholarship letter</span></button>
+          <button class="sample" data-sample="scam"><img src="samples/scam.jpg" alt="" /><span data-i18n="sScam">"Police" notice</span></button>
+        </div>
+      </div>
+      <p class="privacy">🔒 <span data-i18n="privacy">Your photo is read once and not stored. Never share OTP, PIN or passwords.</span></p>
+    </section>
+
+    <section id="loading" class="card loading" hidden>
+      <div class="spinner"></div>
+      <p id="loadingMsg" data-i18n="reading">Reading your paper carefully...</p>
+    </section>
+
+    <section id="error" class="card error" hidden></section>
+
+    <section id="result" hidden>
+      <div id="scamBanner" class="banner" hidden></div>
+
+      <article class="card">
+        <div class="result-head">
+          <span id="urgency" class="pill"></span>
+          <span id="docType" class="pill soft"></span>
+        </div>
+        <h2 id="rTitle"></h2>
+        <p class="issued" id="rIssued"></p>
+        <p class="summary" id="rSummary"></p>
+        <div class="actions-row">
+          <button id="listenBtn" class="chip strong">🔊 <span data-i18n="listen">Listen</span></button>
+          <button id="shareBtn" class="chip whatsapp">🟢 <span data-i18n="share">Share on WhatsApp</span></button>
+          <button id="newBtn" class="chip">➕ <span data-i18n="newDoc">New paper</span></button>
+        </div>
+      </article>
+
+      <article class="card" id="kpCard"><h3 data-i18n="keyPoints">What it says</h3><ul id="rKeyPoints" class="dots"></ul></article>
+
+      <article class="card" id="dlCard"><h3 data-i18n="deadlines">⏰ Important dates</h3><div id="rDeadlines"></div></article>
+
+      <article class="card" id="amCard"><h3 data-i18n="amounts">💰 Money</h3><div id="rAmounts" class="amounts"></div></article>
+
+      <article class="card" id="stepsCard"><h3 data-i18n="steps">✅ What you should do</h3><ol id="rSteps" class="steps"></ol></article>
+
+      <article class="card" id="docsCard"><h3 data-i18n="docsNeeded">📁 Keep these ready</h3><ul id="rDocs" class="checklist"></ul></article>
+
+      <article class="card" id="contactCard"><h3 data-i18n="contact">📞 Where to get help</h3><p id="rContact"></p><p id="rSafety" class="safety"></p></article>
+
+      <article class="card" id="glossCard"><h3 data-i18n="glossary">📖 Difficult words</h3><dl id="rGlossary" class="glossary"></dl></article>
+
+      <article class="card" id="askCard">
+        <h3 data-i18n="askTitle">💬 Ask a question about this paper</h3>
+        <div id="chat" class="chat"></div>
+        <form id="askForm" class="ask-row">
+          <input id="askInput" type="text" data-i18n-ph="askPh" placeholder="e.g. Where can I pay this?" autocomplete="off" />
+          <button type="button" id="micBtn" class="chip" title="Speak">🎤</button>
+          <button type="submit" class="chip strong" data-i18n="askBtn">Ask</button>
+        </form>
+      </article>
+
+      <details class="card" id="origCard"><summary data-i18n="original">See original text</summary><pre id="rOriginal"></pre></details>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footer">Kagaz Saathi gives guidance, not legal advice. For anything serious, confirm at the office that sent the paper. Cyber fraud helpline: 1930.</p>
+    <p class="built">Built on AWS · Amazon Bedrock · Polly · Lambda · DynamoDB · CloudFront</p>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:"Noto Sans",sans-serif;background:#fff}
+.wrap{width:1400px;height:780px;position:relative}
+.box{position:absolute;border-radius:14px;padding:14px 16px;box-shadow:0 2px 6px rgba(0,0,0,.12);font-size:17px;line-height:1.35}
+.box b{font-size:19px;display:block;margin-bottom:4px}
+.aws{background:#fff7ec;border:2px solid #ff9900}
+.user{background:#e6f2ee;border:2px solid #0f5c4d}
+.region{position:absolute;border:2px dashed #8a94a6;border-radius:18px}
+.region span{position:absolute;top:-14px;right:18px;background:#fff;padding:0 8px;color:#5b6575;font-weight:700}
+svg{position:absolute;left:0;top:0}
+.lbl{position:absolute;font-size:14px;color:#334;background:#fff;padding:1px 5px}
+h1{position:absolute;left:30px;top:8px;font-size:26px;color:#0f5c4d;margin:0}
+</style></head><body><div class="wrap">
+<h1>Kagaz Saathi - AWS architecture (serverless, Free Tier)</h1>
+<div class="region" style="left:330px;top:70px;width:1050px;height:490px"><span>AWS Region: ap-south-1 (Mumbai)</span></div>
+<div class="region" style="left:930px;top:590px;width:440px;height:170px"><span>Amazon Bedrock (us-east-1)</span></div>
+<svg width="1400" height="780"><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334"/></marker></defs>
+<g stroke="#334" stroke-width="2.5" fill="none" marker-end="url(#a)">
+<line x1="250" y1="300" x2="380" y2="300"/>
+<line x1="600" y1="270" x2="680" y2="170"/>
+<line x1="600" y1="330" x2="680" y2="420"/>
+<line x1="900" y1="420" x2="960" y2="420"/>
+<line x1="1000" y1="470" x2="1000" y2="620"/>
+<line x1="1230" y1="380" x2="1230" y2="300"/>
+<line x1="1080" y1="380" x2="1040" y2="300"/>
+</g></svg>
+<div class="box user" style="left:30px;top:220px;width:220px"><b>📱 Citizen's phone</b>Mobile web app (any browser, no install). Camera, voice input, 12 Indian languages, WhatsApp share, calendar reminders</div>
+<div class="box aws" style="left:380px;top:240px;width:220px"><b>Amazon CloudFront</b>One HTTPS URL, India edge locations, caching, compression</div>
+<div class="box aws" style="left:680px;top:110px;width:230px"><b>Amazon S3</b>Static website (HTML/CSS/JS), private bucket via Origin Access Control</div>
+<div class="box aws" style="left:680px;top:370px;width:220px"><b>Amazon API Gateway</b>HTTP API /api/*, throttling (10 rps, burst 20)</div>
+<div class="box aws" style="left:960px;top:380px;width:330px"><b>AWS Lambda (Python 3.12, arm64)</b>explain · ask · speak · share · stats<br>No document images are stored</div>
+<div class="box aws" style="left:945px;top:130px;width:180px"><b>Amazon Polly</b>Neural voice "Kajal" Hindi + Indian English</div>
+<div class="box aws" style="left:1145px;top:130px;width:215px"><b>Amazon DynamoDB</b>Share links (30-day TTL) + anonymous impact counters</div>
+<div class="box aws" style="left:960px;top:620px;width:390px"><b>Amazon Nova Lite (multimodal)</b>Reads photo/PDF → transcribes → explains in target language → extracts dates, amounts, steps → scam red-flag check</div>
+<div class="box aws" style="left:380px;top:620px;width:480px;background:#f4f6f9;border-color:#8a94a6"><b>Ops</b>AWS SAM / CloudFormation (one-command deploy from CloudShell) · CloudWatch Logs (14-day retention) · IAM least privilege</div>
+</div></body></html>
