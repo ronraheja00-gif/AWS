@@ -1,0 +1,13 @@
+[
+ {"id":"hook","text":"Every month, millions of Indian families receive letters like these. Electricity notices. Scholarship decisions. Bank letters. Even police notices. Most are written in difficult, official English, and only about one in ten Indians speaks English."},
+ {"id":"problem","text":"So people pay an agent to read their own letters. They miss deadlines, lose scholarships, and get their power cut. And criminals exploit this confusion. Fake digital arrest notices are cheating families out of their life savings."},
+ {"id":"intro","text":"Meet Kaagaz Saathi, a friend for your official papers. Just open the link. There's no app to install, and no login. Choose your language, from twelve Indian languages."},
+ {"id":"photo","text":"Now, take a photo of the paper. In a few seconds, Kaagaz Saathi tells you what it means, in simple Hindi. It can even read it aloud, for people who cannot read."},
+ {"id":"details","text":"It finds the deadline, and counts down the days. One tap sets a reminder. It shows exactly how much money is due, and what to do, step by step. Plus a checklist of documents to carry, so one trip to the office is enough."},
+ {"id":"scam","text":"Now, a scary one. This notice says you are under digital arrest, and must pay fifty thousand rupees within two hours. Kaagaz Saathi immediately says: stop, this is a scam, and explains exactly why. With one tap, you can call nineteen thirty, the national cyber fraud helpline. This is the moment people lose their money, and we catch it right there."},
+ {"id":"scholar","text":"For students, here is a scholarship letter. Your form is not rejected. Here is exactly what to fix, and by when. You can also ask follow up questions, by typing, or by voice."},
+ {"id":"share","text":"And because in India, families help each other, one tap shares the explanation on WhatsApp."},
+ {"id":"aws","text":"Kaagaz Saathi is fully serverless on A W S. CloudFront and S3 serve the app. API Gateway and Lambda run the logic. Amazon Bedrock, with the Nova Lite model, reads the photo, understands it, translates it, and checks for fraud, all in a single call. Amazon Polly gives it a natural Indian voice. Dynamo D B stores share links that expire automatically. And your photo is never stored."},
+ {"id":"close","text":"Kaagaz Saathi gives every Indian a patient, honest friend who reads their papers, so nobody misses a deadline, loses a benefit, or falls for a scam again."},
+ {"id":"tagline","text":"हर कागज़, आपकी भाषा में।","voice":"hf_alpha","lang":"hi"}
+]
