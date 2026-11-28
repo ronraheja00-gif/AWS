@@ -76,41 +76,52 @@ in Indic scripts, very low cost per call, and fully managed. We use the
 parameter.</td>
 </tr>
 <tr class="even">
+<td><strong>Amazon Bedrock: “Write my reply”</strong>
+(<code>/api/draft</code>)</td>
+<td>Drafts a formal letter (instalments, already paid, correction,
+information request, cyber-fraud complaint) grounded in the explained
+document and the user’s optional details.</td>
+<td>Same model, separate prompt with strict rules: placeholders for
+missing data, never OTP/PIN/Aadhaar, under 220 words, in the user’s
+language.</td>
+</tr>
+<tr class="odd">
 <td><strong>Amazon Polly</strong> (neural voice <em>Kajal</em>)</td>
 <td>Reads the explanation aloud in Hindi and Indian English.</td>
 <td>Natural Indian-accent neural voice, making the app usable by people
 who cannot read. Free Tier covers our usage. Other languages fall back
 to the phone’s built-in voice.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>AWS Lambda</strong> (Python 3.12, Graviton/arm64)</td>
 <td>Single function with <code>/explain</code>, <code>/ask</code>,
-<code>/speak</code>, <code>/share</code>, <code>/stats</code> routes.
-Validates input, calls Bedrock/Polly, normalises AI output.</td>
+<code>/draft</code>, <code>/speak</code>, <code>/share</code>,
+<code>/stats</code> routes. Validates input, calls Bedrock/Polly,
+normalises AI output.</td>
 <td>Pay-per-request, scales to zero, 1M free requests/month. arm64 is
 cheaper and faster.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Amazon API Gateway</strong> (HTTP API)</td>
 <td>Public API behind CloudFront, with throttling (10 req/s, burst 20)
 to protect cost and abuse.</td>
 <td>Cheapest, lowest-latency API Gateway type, with native Lambda
 integration.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Amazon CloudFront</strong></td>
 <td>One HTTPS URL for both the website and <code>/api/*</code>, cached
 and compressed at India edge locations.</td>
 <td>Fast on slow mobile networks, free HTTPS, no CORS complexity, and
 the S3 bucket stays private.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Amazon S3</strong></td>
 <td>Hosts the static web app (HTML/CSS/JS, sample documents).</td>
 <td>Durable and cheap. Private bucket accessed only through CloudFront
 <strong>Origin Access Control</strong>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Amazon DynamoDB</strong> (on-demand)</td>
 <td>Stores WhatsApp share links (auto-deleted after 30 days with
 <strong>TTL</strong>) and anonymous impact counters (documents explained
@@ -118,19 +129,19 @@ per type/language).</td>
 <td>Serverless, single-digit-ms, pay-per-request; TTL gives automatic
 data deletion for privacy.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>AWS SAM / CloudFormation</strong></td>
 <td>Infrastructure as code: every resource above is created by
 <code>template.yaml</code>.</td>
 <td>Reproducible, reviewable, one-command deploy and clean
 teardown.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Amazon CloudWatch Logs</strong></td>
 <td>Lambda logs with 14-day retention for debugging.</td>
 <td>Built in, and the short retention keeps us inside Free Tier.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>AWS IAM</strong></td>
 <td>Least-privilege role: Lambda may only invoke Bedrock, Polly and its
 own DynamoDB table.</td>
@@ -169,7 +180,22 @@ glossary. <strong>Listen</strong> calls <code>/api/speak</code> (Polly).
 context. <strong>Share</strong> stores the explanation (not the image)
 in DynamoDB and opens WhatsApp.</li>
 </ol>
-<h2 id="design-decisions">4. Design decisions</h2>
+<h2 id="interactive-features-and-the-client-side-scam-x-ray">4.
+Interactive features and the client-side Scam X-ray</h2>
+<ul>
+<li><strong>Scam X-ray runs fully in the browser</strong> (no extra AWS
+cost or latency): regex-based entity extraction of URLs, UPI IDs,
+e-mails, phone numbers, helplines and amounts. Each one is classified
+against an allow-list of official Indian domains and helplines plus
+look-alike and pressure-phrase heuristics, then highlighted with a
+tap-to-explain reason.</li>
+<li><strong>Step checklist with progress</strong>, <strong>live deadline
+countdown</strong>, <strong>My papers</strong> history with upcoming
+deadlines (localStorage only), a <strong>live jargon → plain-language
+demo</strong> on the landing page, scroll-reveal animations and count-up
+figures. All vanilla JS, no framework.</li>
+</ul>
+<h2 id="design-decisions">5. Design decisions</h2>
 <ul>
 <li><strong>Mobile-first, no app install, no login.</strong> Our users
 are on low-end Android phones with limited storage. A web link that
@@ -191,7 +217,7 @@ rupee.</li>
 Devanagari-friendly fonts, voice in and voice out, and right-to-left
 layout for Urdu.</li>
 </ul>
-<h2 id="development-process">5. Development process</h2>
+<h2 id="development-process">6. Development process</h2>
 <ol type="1">
 <li><strong>Problem discovery:</strong> we listed the official papers
 our own families and neighbours bring to us to “read and explain”. The
@@ -216,14 +242,14 @@ mobile viewport (upload sample → explanation → ask a question → shared
 link), and unit tests of the AI-output normaliser with malformed model
 responses.</li>
 </ol>
-<h2 id="running-it-yourself">6. Running it yourself</h2>
+<h2 id="running-it-yourself">7. Running it yourself</h2>
 <pre><code># in AWS CloudShell (region ap-south-1)
 git clone https://github.com/ronraheja00-gif/AWS &amp;&amp; cd AWS
 ./deploy.sh          # prints the live URL</code></pre>
 <p>Local development without AWS:
 <code>MOCK_MODE=1 python3 tools/dev_server.py</code> →
 http://localhost:8080</p>
-<h2 id="whats-next">7. What’s next</h2>
+<h2 id="whats-next">8. What’s next</h2>
 <p>WhatsApp bot channel (Amazon End User Messaging), an offline-capable
 PWA, Amazon Translate for more of the 22 scheduled languages, Amazon
 Bedrock Guardrails for an extra safety layer, an anonymous scam-trend

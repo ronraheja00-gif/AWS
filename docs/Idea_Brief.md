@@ -57,11 +57,28 @@ Every answer opens with a **verdict** (Looks genuine / Be careful / Likely a sca
 
 **Privacy by design:** the photo is processed once and **never stored**. Only an anonymous counter (document type and language) is kept. Shared links store only the explanation, not the original document, and expire after 30 days. The app never asks for an OTP, PIN or password, and tells users not to share them.
 
-## 4. How it works
+## 4. Our USPs: what nobody else does
+
+**① "Write my reply": understanding is only half the problem.** After reading a notice, people still have to *respond*: ask for instalments, dispute a bill they already paid, request a correction, or file a cyber-fraud complaint. Today they pay an agent or a cyber-café to write that letter. Kagaz Saathi drafts it in **one tap**, in the user's language. It uses the reference numbers, dates and amounts from their own paper, leaves clear blanks for anything missing, and is editable, printable and shareable on WhatsApp or e-mail. **No translator or chatbot goes from "photo of a notice" to "letter ready to submit".**
+
+**② Scam X-ray: show the evidence, not just a verdict.** Every link, phone number, UPI ID, e-mail and amount in the paper is highlighted. Official ones (.gov.in / .nic.in domains, 1930, 1912 and other helplines) are marked green. Unknown ones are marked "verify first". Look-alike websites, personal UPI IDs, WhatsApp-only numbers and pressure phrases ("digital arrest", "within 2 hours") are marked red. Tap any highlight to see *why*. The check runs instantly on the phone and teaches people to spot the next scam themselves.
+
+**③ Built for Bharat, not adapted for it:** voice in and out, 12 languages, family sharing on WhatsApp, a "do this next" line instead of paragraphs, and a step checklist with progress plus a live deadline countdown.
+
+| | Translation apps | Agent / cyber café | **Kagaz Saathi** |
+|---|---|---|---|
+| Explains what it means *for you* | — | ✓ | **✓** |
+| Next step, deadline & reminder | — | Sometimes | **✓** |
+| Scam X-ray | — | — | **✓** |
+| Writes your reply letter | — | Paid | **✓ Free** |
+| 12 Indian languages, by voice | Partly | — | **✓** |
+| Private, 24×7, no queue | ✓ | — | **✓** |
+
+## 5. How it works
 
 Phone browser → **Amazon CloudFront** (one HTTPS URL, India edges) → **S3** (web app) and **API Gateway → AWS Lambda** → **Amazon Bedrock (Amazon Nova Lite, multimodal)**. One model call reads the photo, transcribes it, understands it, translates it into the chosen language, extracts structured dates/amounts/steps and runs the scam check. **Amazon Polly** speaks it. **DynamoDB** stores share links and impact counters. The whole system is serverless, so it costs ~₹0 when idle and scales automatically. *(Details in the Build Summary.)*
 
-## 5. Impact: why it matters
+## 6. Impact: why it matters
 
 - **Saves lakhs of trips, deadlines and rupees.** A missed electricity deadline means disconnection plus reconnection charges. A missed scholarship correction can mean losing ₹10,000-₹50,000 for the year. Kagaz Saathi turns "I'll get someone to read it next week" into "I know what to do, today".
 - **Stops fraud before money moves.** The moment of greatest risk is when a frightened person is looking at a scary "official" paper. That is exactly when Kagaz Saathi tells them "**STOP - this is a scam, call 1930**".
@@ -69,14 +86,14 @@ Phone browser → **Amazon CloudFront** (one HTTPS URL, India edges) → **S3** 
 - **Restores dignity and independence.** No more paying an agent ₹50-₹100 or waiting for a relative to read your own letter.
 - **Measurable:** the app counts documents explained by type and language (anonymously), and we will track scam warnings shown, deadlines saved to calendars and WhatsApp shares as impact metrics.
 
-## 6. What makes it new
+## 7. What makes it new
 
 - Not a translator and not a chatbot. It is an **action engine for official paper**: structured deadlines, money, steps, checklists, reminders and fraud checks, from a single photo.
 - **Scam detection built into everyday document reading**, the place where people actually meet the fraud.
 - **Family-in-the-loop via WhatsApp**, matching how help really works in Indian households.
 - **Voice-first and language-first**: 12 Indian languages including Urdu (right-to-left), with no app install.
 
-## 7. Roadmap
+## 8. Roadmap
 
 1. **WhatsApp bot** (forward a photo to a number, get the explanation back), for users who never open a browser.
 2. **Offline-tolerant PWA** and an ultra-low-bandwidth mode for 2G areas.

@@ -112,6 +112,15 @@ def test_unknown_route_and_bad_json():
     assert r["statusCode"] == 400
 
 
+def test_draft_letter():
+    fake = with_model("To,\nThe Assistant Engineer\nSubject: Request")
+    status, r = call("POST", "/api/draft", {"kind": "more_time", "language": "hi", "document": {"title": "t", "issued_by": "X"}, "me": {"name": "Ramesh"}})
+    assert status == 200 and r["letter"].startswith("To,")
+    prompt = fake.calls[0]["messages"][0]["content"][0]["text"]
+    assert "instalments" in prompt and "Ramesh" in prompt and "Hindi" in fake.calls[0]["system"][0]["text"]
+    assert call("POST", "/api/draft", {"kind": "more_time"})[0] == 400
+
+
 def test_mock_mode_samples():
     app.MOCK_MODE = True
     try:
@@ -120,6 +129,7 @@ def test_mock_mode_samples():
                 status, r = call("POST", "/api/explain", {"language": lang, "text": "x", "sample": s})
                 assert status == 200 and r["title"] and r["language"] == lang
         assert call("POST", "/api/explain", {"language": "hi", "text": "x", "sample": "scam"})[1]["scam_risk"] == "high"
+        assert "Cyber" in call("POST", "/api/draft", {"kind": "scam_report", "document": {"title": "x"}})[1]["letter"]
     finally:
         app.MOCK_MODE = False
 

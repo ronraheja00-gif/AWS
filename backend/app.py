@@ -3,6 +3,7 @@
 Routes (all under /api, fronted by CloudFront -> API Gateway HTTP API):
   POST /api/explain     image(s)/PDF/text of an official document -> structured plain-language explanation
   POST /api/ask         follow-up question about an explained document
+  POST /api/draft       write a formal reply / complaint letter for the document
   POST /api/speak       text -> MP3 (Amazon Polly, Hindi / Indian English)
   POST /api/share       store an explanation, returns a short id (DynamoDB, 30-day TTL)
   GET  /api/share/{id}  fetch a shared explanation
@@ -133,6 +134,25 @@ EXPLAIN_TOOL = {"toolSpec": {
         "required": ["doc_type", "headline", "summary", "next_step", "urgency", "scam_risk", "action_steps"],
     }},
 }}
+
+
+DRAFT_SYSTEM = """You write short, polite, formal letters and complaints for ordinary Indian citizens about an official \
+document they received. The letter is addressed to the right authority (the office that issued the document, the \
+bank branch manager, the police / cyber cell, etc.). Use the citizen's details where given; where a detail is missing \
+write a clear placeholder in square brackets like [Your full name], [Consumer number], [Date]. Quote reference \
+numbers, dates and amounts exactly as they appear in the document details. Keep it under 220 words, with: place and \
+date line, To (authority), Subject line, salutation, 2-3 short paragraphs, a clear request, closing, name/contact \
+lines. Never include OTPs, PINs, passwords or full Aadhaar numbers. Never promise anything on the citizen's behalf \
+that they did not ask for. Write the whole letter in {lang}. Output only the letter text, no commentary."""
+
+DRAFT_KINDS = {
+    "more_time": "Request more time or permission to pay in instalments.",
+    "already_paid": "Inform them that the amount was already paid / the requirement already met, and ask them to correct their records and withdraw the notice.",
+    "correction": "Request correction or reconsideration of the decision, explaining the corrected documents will be / have been submitted.",
+    "scam_report": "A complaint reporting this message/notice as a fraud attempt, for filing at cybercrime.gov.in, the local police station or the bank. List the fraudster's details (phone numbers, UPI IDs, links) from the document as evidence.",
+    "information": "Request clear information / a copy of the records behind this document (polite information request; mention RTI Act 2005 only if the issuer is a government body).",
+    "other": "A reply that says what the citizen wants to say (see their note).",
+}
 
 
 # --------------------------------------------------------------------------- helpers
@@ -309,6 +329,28 @@ def speak(body):
     return _resp(200, {"audio": audio, "format": "mp3"})
 
 
+def draft(body):
+    lang = body.get("language", "en")
+    kind = body.get("kind") if body.get("kind") in DRAFT_KINDS else "other"
+    doc = body.get("document") or {}
+    me = body.get("me") or {}
+    note = (body.get("note") or "").strip()[:400]
+    if not doc:
+        return _resp(400, {"error": "No document to reply to."})
+    if MOCK_MODE:
+        from mock_data import mock_draft
+        return _resp(200, {"letter": mock_draft(kind, doc, me, lang)})
+    context = {k: doc.get(k) for k in ("title", "issued_by", "summary", "amounts", "deadlines", "red_flags", "original_text", "scam_risk")}
+    details = {k: str(me.get(k, ""))[:120] for k in ("name", "address", "phone", "ref") if me.get(k)}
+    prompt = (f"Document details (JSON):\n{json.dumps(context, ensure_ascii=False)[:7000]}\n\n"
+              f"Purpose of the letter: {DRAFT_KINDS[kind]}\n"
+              f"Citizen's details: {json.dumps(details, ensure_ascii=False) if details else 'not given - use placeholders'}\n"
+              f"Citizen's note: {note or 'none'}\nToday's date: {time.strftime('%d %B %Y')}")
+    letter = _converse(DRAFT_SYSTEM.replace("{lang}", LANGUAGES.get(lang, "English")), [{"text": prompt}],
+                       max_tokens=1200, temperature=0.3)
+    return _resp(200, {"letter": letter.strip()})
+
+
 def share_create(body):
     doc = body.get("document")
     if not isinstance(doc, dict):
@@ -369,6 +411,8 @@ def handler(event, context=None):
             return explain(body)
         if method == "POST" and path == "/api/ask":
             return ask(body)
+        if method == "POST" and path == "/api/draft":
+            return draft(body)
         if method == "POST" and path == "/api/speak":
             return speak(body)
         if method == "POST" and path == "/api/share":

@@ -228,3 +228,51 @@ def mock_explain(sample, lang):
 
 def mock_ask(question, lang):
     return ANSWERS.get(lang, ANSWERS["hi"])
+
+
+def mock_draft(kind, doc, me, lang):
+    name = me.get("name") or "[Your full name]"
+    addr = me.get("address") or "[Your address]"
+    phone = me.get("phone") or "[Mobile number]"
+    issuer = doc.get("issued_by") or "[Office name]"
+    if kind == "scam_report":
+        return f"""{addr}
+Date: [Date]
+
+To,
+The Officer In-charge, Cyber Crime Cell / National Cyber Crime Reporting Portal
+
+Subject: Complaint about a fraud "digital arrest" notice demanding Rs. 49,999
+
+Respected Sir/Madam,
+
+I received a notice claiming to be from "Central Cyber Crime Investigation Bureau, Mumbai" (Case No. CC/2026/7781). It says I am under "digital arrest" and demands Rs. 49,999 to UPI ID verify.case@ybl within 2 hours. It gives only a WhatsApp number for contact and tells me not to inform my family or the police.
+
+I believe this is a fraud attempt. I have not paid any money and have not shared any OTP or bank details. I request you to take action against the persons using the above UPI ID and phone number, and to block them.
+
+A screenshot of the notice is attached.
+
+Yours faithfully,
+{name}
+Mobile: {phone}"""
+    return f"""{addr}
+Date: [Date]
+
+To,
+The Assistant Engineer,
+{issuer}
+
+Subject: Request for time to pay electricity dues - Consumer No. 170234998812
+
+Respected Sir/Madam,
+
+I have received your notice dated 25/11/2026 regarding arrears of Rs. 2,340 for September-October 2026, payable by 12/12/2026.
+
+Due to a temporary financial difficulty, I am unable to pay the full amount at once. I kindly request you to allow me to pay in two instalments, the first of Rs. 1,170 by 12/12/2026 and the second by 12/01/2027, and not to disconnect my supply in the meantime.
+
+I will keep all payment receipts and am ready to visit the office if required.
+
+Thanking you,
+Yours faithfully,
+{name}
+Mobile: {phone}"""

@@ -77,14 +77,82 @@
         </div>
 
         <div class="stats">
-          <div><span class="stat-n">12</span><span class="micro" data-i18n="st1">Indian languages</span></div>
+          <div><span class="stat-n" data-count="12">12</span><span class="micro" data-i18n="st1">Indian languages</span></div>
           <div><span class="stat-n">1930</span><span class="micro" data-i18n="st2">One-tap fraud helpline</span></div>
           <div><span class="stat-n">0</span><span class="micro" data-i18n="st3">Photos stored</span></div>
           <div id="counterBox" hidden><span class="stat-n" id="counter"></span><span class="micro" data-i18n="st4">Papers explained</span></div>
         </div>
       </div>
 
-      <div class="pillars">
+
+      <!-- live demo: jargon -> plain -->
+      <section class="demo reveal">
+        <div class="sec-head">
+          <p class="label"><span class="rule"></span><span data-i18n="demoKicker">See it work</span></p>
+          <h2 class="sec-title" data-i18n-html="demoTitle">From <em>legal jargon</em> to plain words.</h2>
+        </div>
+        <div class="demo-card">
+          <div class="demo-tabs" id="demoTabs" role="tablist"></div>
+          <p class="demo-text" id="demoText" aria-live="polite"></p>
+          <div class="demo-meta"><span class="micro" id="demoMeta"></span><span class="demo-bar"><span id="demoBar"></span></span></div>
+        </div>
+      </section>
+
+      <!-- USP 1: write my reply -->
+      <section class="usp reveal">
+        <div class="usp-copy">
+          <p class="label"><span class="new-tag">New</span><span data-i18n="uspKicker">Only on Kagaz Saathi</span></p>
+          <h2 class="sec-title" data-i18n-html="uspTitle">Don't just understand it. <em>Answer</em> it.</h2>
+          <p class="lead" data-i18n="uspSub">One tap writes the formal letter your situation needs: more time to pay, a correction, "I already paid", or a ready-to-file scam complaint. In your language, with your reference numbers filled in.</p>
+          <ul class="usp-list">
+            <li><span class="num-s">01</span><span data-i18n="u1">Request instalments or more time</span></li>
+            <li><span class="num-s">02</span><span data-i18n="u2">Dispute a bill you already paid</span></li>
+            <li><span class="num-s">03</span><span data-i18n="u3">Ask for a correction or reconsideration</span></li>
+            <li><span class="num-s">04</span><span data-i18n="u4">File a cyber-fraud complaint in seconds</span></li>
+          </ul>
+          <button class="btn btn-dark" id="uspTry" data-i18n="uspTry">Try it on a sample →</button>
+        </div>
+        <div class="letter-wrap" aria-hidden="true">
+          <div class="letter" id="uspLetter"></div>
+        </div>
+      </section>
+
+      <!-- USP 2: scam x-ray -->
+      <section class="xray-show reveal">
+        <div class="sec-head">
+          <p class="label"><span class="new-tag">New</span><span data-i18n="xrKicker">Scam X-ray</span></p>
+          <h2 class="sec-title" data-i18n-html="xrTitle">Every link, number and UPI ID, <em>checked</em>.</h2>
+          <p class="lead" data-i18n="xrSub">Kagaz Saathi highlights what is official and what is suspicious. Tap a highlight to see why.</p>
+        </div>
+        <div class="xray-card">
+          <div class="xray-legend"><span><i class="lg danger"></i><span data-i18n="lgDanger">Suspicious</span></span><span><i class="lg check"></i><span data-i18n="lgCheck">Verify first</span></span><span><i class="lg safe"></i><span data-i18n="lgSafe">Official</span></span></div>
+          <p class="xray-text" id="xrayDemo"></p>
+          <p class="xray-why" id="xrayDemoWhy"></p>
+        </div>
+      </section>
+
+      <!-- comparison -->
+      <section class="compare reveal">
+        <div class="sec-head">
+          <p class="label"><span class="rule"></span><span data-i18n="cmpKicker">Why Kagaz Saathi</span></p>
+          <h2 class="sec-title" data-i18n-html="cmpTitle">More than a translator. <em>Cheaper</em> than an agent.</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="cmp">
+            <thead><tr><th></th><th>Translation apps</th><th>Agent / cyber café</th><th class="us">Kagaz Saathi</th></tr></thead>
+            <tbody>
+              <tr><td>Explains what it means for you</td><td>—</td><td>●</td><td class="us">●</td></tr>
+              <tr><td>Next step, deadline &amp; reminder</td><td>—</td><td>Sometimes</td><td class="us">●</td></tr>
+              <tr><td>Scam X-ray</td><td>—</td><td>—</td><td class="us">●</td></tr>
+              <tr><td>Writes your reply letter</td><td>—</td><td>Paid</td><td class="us">● Free</td></tr>
+              <tr><td>12 Indian languages, by voice</td><td>Partly</td><td>—</td><td class="us">●</td></tr>
+              <tr><td>Private, 24×7, no queue</td><td>●</td><td>—</td><td class="us">●</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="pillars reveal">
         <div class="pillar"><span class="num">01</span><h3 data-i18n="p1">Plain words</h3><p data-i18n="p1d">The meaning in two sentences, in your own language.</p></div>
         <div class="pillar"><span class="num">02</span><h3 data-i18n="p2">Deadlines</h3><p data-i18n="p2d">Dates, amounts and a reminder in one tap.</p></div>
         <div class="pillar"><span class="num">03</span><h3 data-i18n="p3">Scam shield</h3><p data-i18n="p3d">Spots fake notices before money moves.</p></div>
@@ -121,6 +189,35 @@
           <p class="summary" id="rSummary"></p>
 
           <div class="facts" id="facts"></div>
+
+          <section class="reply" id="replyCard">
+            <div class="reply-head">
+              <div>
+                <p class="label"><span class="new-tag">New</span><span data-i18n="replyKicker">Write my reply</span></p>
+                <h3 class="reply-title" data-i18n="replyTitle">Need to respond? We'll draft the letter.</h3>
+              </div>
+            </div>
+            <div class="reply-kinds" id="replyKinds"></div>
+            <details class="reply-me">
+              <summary class="micro" data-i18n="replyMe">Add your name &amp; address (optional, saved on this device)</summary>
+              <div class="me-grid">
+                <input id="meName" data-i18n-ph="meName" placeholder="Full name" />
+                <input id="mePhone" data-i18n-ph="mePhone" placeholder="Mobile number" />
+                <input id="meAddr" class="span2" data-i18n-ph="meAddr" placeholder="Address" />
+                <input id="meNote" class="span2" data-i18n-ph="meNote" placeholder="Anything to add? e.g. I can pay ₹1,000 now" />
+              </div>
+            </details>
+            <div class="letter-out" id="letterOut" hidden>
+              <div class="letter" id="letterText" contenteditable="true" spellcheck="false"></div>
+              <div class="letter-actions">
+                <span class="micro" data-i18n="editable">Tap the letter to edit it</span>
+                <button class="text-link" id="lCopy" data-i18n="copy">Copy</button>
+                <button class="text-link" id="lPrint" data-i18n="print">Save PDF</button>
+                <button class="text-link" id="lShare">WhatsApp</button>
+                <button class="text-link" id="lMail" data-i18n="email">Email</button>
+              </div>
+            </div>
+          </section>
 
           <nav class="tabs" role="tablist" id="tabs"></nav>
           <div class="tab-body" id="tabBody"></div>
@@ -172,6 +269,7 @@
 
   <script src="icons.js"></script>
   <script src="i18n.js"></script>
+  <script src="features.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

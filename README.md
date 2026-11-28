@@ -4,6 +4,8 @@
 
 Built for the *Campus to Cloud Hackathon sponsored by AWS* (Techfest 2026-27, IIT Bombay).
 
+**USPs:** ① **Write my reply**: one tap drafts the formal letter you need (instalments, already paid, correction, scam complaint). ② **Scam X-ray**: every link, number and UPI ID is highlighted as official, verify-first or suspicious, with the reason.
+
 Kagaz Saathi is a mobile web app. Take a photo of an electricity notice, scholarship letter, bank/KYC letter, government or "police" notice. In seconds you get:
 
 - a simple explanation in **12 Indian languages**, **read aloud** (Amazon Polly)
@@ -29,7 +31,8 @@ Kagaz Saathi is a mobile web app. Take a photo of an electricity notice, scholar
 CloudFront → S3 (web app) + API Gateway → Lambda → **Amazon Bedrock (Amazon Nova Lite, multimodal)**, **Amazon Polly**, **DynamoDB**. Everything is serverless, on the Free Tier, and defined in [`template.yaml`](template.yaml) (AWS SAM).
 
 ```
-backend/app.py         Lambda: /api/explain /api/ask /api/speak /api/share /api/stats
+backend/app.py         Lambda: /api/explain /api/ask /api/draft /api/speak /api/share /api/stats
+frontend/features.js   Scam X-ray engine, live demo, typewriter, reveal animations
 backend/mock_data.py   canned answers for offline mock mode
 frontend/              static web app (no build step)
 template.yaml          all AWS infrastructure (SAM/CloudFormation)

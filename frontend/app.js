@@ -148,6 +148,7 @@
       state.result = data; state.shared = false; state.tab = null;
       saveHistory(data);
       render(data); show("result"); loadStats();
+      if (state.autoDraft) { const k = state.autoDraft; state.autoDraft = null; setTimeout(() => { $("replyCard").scrollIntoView({ behavior: "smooth", block: "center" }); draftLetter(k); }, 500); }
     } catch (err) {
       showError(err.message); show(prev === "result" ? "result" : "home");
     } finally { clearInterval(loadTimer); }
@@ -184,6 +185,7 @@
       const n = dl.date ? daysUntil(dl.date) : null;
       facts.push(`<div class="fact ${n !== null && n <= 7 && n >= 0 ? "hot" : ""}"><span class="micro">${t("deadline")}</span>
         <span class="fact-v">${esc(dl.date ? fmtDate(dl.date) : dl.text)}</span>
+        ${dl.date && n >= 0 ? `<span class="countdown" data-until="${esc(dl.date)}"></span>` : ""}
         <span class="fact-s">${n !== null ? `<span class="days ${n <= 7 ? "soon" : ""}">${t("daysLeft", n)}</span> · ` : ""}${esc(dl.label)}</span>
         ${dl.date ? `<button class="remind" id="remindBtn">${t("remind")} →</button>` : ""}</div>`);
     }
@@ -195,19 +197,41 @@
 
     // tabs
     const tabs = [];
-    if (r.action_steps?.length) tabs.push(["steps", t("tSteps"), `<ol class="steps">${r.action_steps.map((s) => `<li><span>${esc(s)}</span></li>`).join("")}</ol>`]);
+    if (r.action_steps?.length) {
+      const done = r._done || [];
+      const nDone = r.action_steps.filter((_, i) => done.includes(i)).length;
+      tabs.push(["steps", t("tSteps"), `<div class="progress-row"><span class="micro">${t("progress", nDone, r.action_steps.length)}</span><span class="pbar"><span style="width:${(100 * nDone) / r.action_steps.length}%"></span></span></div>
+        <ol class="steps interactive">${r.action_steps.map((s, i) => `<li class="${done.includes(i) ? "done" : ""}" data-step="${i}" tabindex="0" role="checkbox" aria-checked="${done.includes(i)}"><span>${esc(s)}</span><span class="tick">✓</span></li>`).join("")}</ol>`]);
+    }
     if (r.documents_needed?.length) tabs.push(["docs", t("tDocs"), `<ul class="check">${r.documents_needed.map((d) => `<li><label><input type="checkbox"><span>${esc(d)}</span></label></li>`).join("")}</ul>`]);
     if (r.key_points?.length || r.amounts?.length || r.deadlines?.length > 1)
       tabs.push(["points", t("tPoints"), `<ul class="plain">${(r.key_points || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
         ${(r.deadlines || []).length > 1 ? `<div class="amounts">${r.deadlines.map((d) => `<div class="amount"><span>${esc(d.label)}</span><b>${esc(d.date ? fmtDate(d.date) : d.text)}</b></div>`).join("")}</div>` : ""}
         ${(r.amounts || []).length ? `<div class="amounts">${r.amounts.map((a) => `<div class="amount"><span>${esc(a.label)}</span><b>${esc(a.value)}</b></div>`).join("")}</div>` : ""}`]);
     if (r.glossary?.length) tabs.push(["words", t("tWords"), `<dl class="gloss">${r.glossary.map((g) => `<dt>${esc(g.term)}</dt><dd>${esc(g.meaning)}</dd>`).join("")}</dl>`]);
-    if (r.original_text) tabs.push(["orig", t("tOriginal"), `<pre>${esc(r.original_text)}</pre>`]);
+    if (r.original_text) {
+      const xr = XRay.xray(r.original_text, r.scam_risk);
+      tabs.push(["xray", t("tXray"), `<div class="xray-legend"><span><i class="lg danger"></i>${xr.counts.danger} ${t("lgDanger")}</span><span><i class="lg check"></i>${xr.counts.check} ${t("lgCheck")}</span><span><i class="lg safe"></i>${xr.counts.safe} ${t("lgSafe")}</span></div>
+        <p class="xray-text" id="xrayText">${xr.html}</p><p class="xray-why" id="xrayWhy">${t("xrHint")}</p>`]);
+    }
     state.tabsHtml = tabs;
     if (!tabs.find((x) => x[0] === state.tab)) state.tab = tabs[0]?.[0];
     $("tabs").innerHTML = tabs.map(([id, label]) => `<button class="tab" role="tab" data-tab="${id}" aria-selected="${id === state.tab}">${esc(label)}</button>`).join("");
     $("tabs").querySelectorAll(".tab").forEach((b) => (b.onclick = () => { state.tab = b.dataset.tab; render(state.result); }));
     $("tabBody").innerHTML = (tabs.find((x) => x[0] === state.tab) || [])[2] || "";
+    if ($("xrayText")) XRay.wireXray($("xrayText"), $("xrayWhy"));
+    $("tabBody").querySelectorAll("[data-step]").forEach((li) => {
+      const toggle = () => {
+        const i = +li.dataset.step; const d = new Set(state.result._done || []);
+        d.has(i) ? d.delete(i) : d.add(i); state.result._done = [...d];
+        if (!state.shared) saveHistory(state.result);
+        render(state.result);
+        if (state.result._done.length === state.result.action_steps.length) toast(t("allDone"));
+      };
+      li.onclick = toggle; li.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
+    });
+    tickCountdowns();
+    renderReply(r);
     $("tabs").hidden = !tabs.length;
 
     // side: help + preview
@@ -287,10 +311,62 @@
   };
   const goHome = () => {
     stopSpeaking(); state.files = []; state.sample = null; state.result = null; state.shared = false;
-    $("pasteText").value = ""; $("chat").innerHTML = ""; renderThumbs();
+    $("pasteText").value = ""; $("chat").innerHTML = ""; $("letterOut").hidden = true; renderThumbs();
     history.replaceState(null, "", location.pathname); show("home");
   };
   $("backBtn").onclick = goHome;
+
+  // ------------------------------------------------------------------ write my reply (USP)
+  const me = store.get("ks_me", {});
+  [["meName", "name"], ["mePhone", "phone"], ["meAddr", "address"]].forEach(([id, k]) => {
+    $(id).value = me[k] || "";
+    $(id).oninput = () => { me[k] = $(id).value; store.set("ks_me", me); };
+  });
+  function replyKinds(r) {
+    return r.scam_risk === "high" || r.scam_risk === "medium" ? ["scam_report", "information"]
+      : r.doc_type === "scholarship" || r.doc_type === "education" ? ["correction", "more_time", "information", "other"]
+      : ["more_time", "already_paid", "correction", "information", "other"];
+  }
+  function renderReply(r) {
+    $("replyCard").hidden = state.shared;
+    const kinds = replyKinds(r);
+    $("replyKinds").innerHTML = kinds.map((k) => `<button class="kind ${state.draftKind === k ? "on" : ""}" data-kind="${k}">${esc(t("kinds")[k])}<span>→</span></button>`).join("");
+    $("replyKinds").querySelectorAll("[data-kind]").forEach((b) => (b.onclick = () => draftLetter(b.dataset.kind)));
+    if (state.letterFor !== r._id) { $("letterOut").hidden = true; state.draftKind = null; }
+  }
+  async function draftLetter(kind) {
+    const r = state.result; if (!r) return;
+    state.draftKind = kind; state.letterFor = r._id;
+    $("replyKinds").querySelectorAll("[data-kind]").forEach((b) => b.classList.toggle("on", b.dataset.kind === kind));
+    $("letterOut").hidden = false;
+    const el = $("letterText"); el.classList.add("typing"); el.textContent = t("drafting");
+    try {
+      const { letter } = await api("draft", { kind, language: r.language || state.out, document: r, me, note: $("meNote").value });
+      typewrite(el, letter, 6);
+      $("letterOut").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (err) { el.classList.remove("typing"); el.textContent = err.message; }
+  }
+  $("lCopy").onclick = async () => { try { await navigator.clipboard.writeText($("letterText").innerText); toast(t("copied")); } catch (_) { /* ignore */ } };
+  $("lShare").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent($("letterText").innerText), "_blank", "noopener");
+  $("lMail").onclick = () => {
+    const txt = $("letterText").innerText; const subj = (txt.match(/Subject:\s*(.+)/i) || [])[1] || "Letter";
+    location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`;
+  };
+  $("lPrint").onclick = () => {
+    const w = window.open("", "_blank"); if (!w) return;
+    w.document.write(`<html><head><title>Letter</title><style>body{font:13pt/1.7 Georgia,serif;max-width:640px;margin:60px auto;white-space:pre-wrap}</style></head><body>${esc($("letterText").innerText)}</body></html>`);
+    w.document.close(); w.focus(); w.print();
+  };
+
+  // live deadline countdown
+  function tickCountdowns() {
+    document.querySelectorAll(".countdown").forEach((el) => {
+      const ms = new Date(el.dataset.until + "T23:59:59") - new Date(); if (ms <= 0) { el.textContent = ""; return; }
+      const d = Math.floor(ms / 864e5), h = Math.floor((ms % 864e5) / 36e5), m = Math.floor((ms % 36e5) / 6e4), s2 = Math.floor((ms % 6e4) / 1e3);
+      el.innerHTML = `<b>${d}</b>d <b>${String(h).padStart(2, "0")}</b>h <b>${String(m).padStart(2, "0")}</b>m <b>${String(s2).padStart(2, "0")}</b>s`;
+    });
+  }
+  setInterval(tickCountdowns, 1000);
 
   // ------------------------------------------------------------------ ask
   function addMsg(text, who) { const d = document.createElement("div"); d.className = "msg " + who; d.textContent = text; $("chat").appendChild(d); return d; }
@@ -352,6 +428,8 @@
     try { state.result = await api("share/" + encodeURIComponent(id)); state.shared = true; render(state.result); show("result"); }
     catch (err) { showError(err.message); show("home"); }
   }
+
+  $("uspTry").onclick = () => { state.autoDraft = "more_time"; document.querySelector('[data-sample="electricity"]').click(); };
 
   // ------------------------------------------------------------------ init
   $("listenBtn").innerHTML = `${icon("volume")}<span>${t("listen")}</span>`;
