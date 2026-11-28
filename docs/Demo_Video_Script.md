@@ -1,19 +1,19 @@
-# Kagaz Saathi - Demo Video Script
-**Target length: 2:40** (the hard limit is 3:00). Record the phone screen on the **live AWS URL** (Android: built-in screen recorder; or Chrome DevTools mobile view + OBS). Speak in Hinglish or English, whichever feels natural. Judges score **who it helps and how**, so show a real person and real paper.
+# Kagaz Saathi: Demo Video Script
 
-| Time | On screen | Voice-over (what you say) |
-|---|---|---|
-| **0:00-0:20** HOOK | Close-up: a real elderly person / parent holding an official English letter, looking confused. Then a phone screen showing a scary "DIGITAL ARREST" notice. | "Every month my *(mother/uncle/neighbour)* gets letters like this: electricity notices, bank letters, scholarship papers, all in difficult English. Only 1 in 10 Indians speaks English. And criminals know it: fake 'police' notices like this one cheat families of their savings." |
-| **0:20-0:35** PROBLEM | Text cards: "1 in 4 Indians aged 7+ can't read", "Missed deadline = power cut / lost scholarship", "Digital-arrest scams". | "So people pay an agent to read their own letters, miss deadlines, lose scholarships, or panic and pay a scammer. We asked: what if anyone could just take a photo and understand it?" |
-| **0:35-1:15** DEMO 1 | Open the live URL on the phone. Choose **हिंदी**. Tap **Take photo** and photograph the electricity notice. Result appears. Tap **🔊 सुनें** and let it speak for ~5 s. Scroll: **15 दिन बाकी**, money, steps, documents checklist. Tap **🔔 याद दिलाएँ**. | "This is Kagaz Saathi. Choose your language - 12 Indian languages. Take a photo. In seconds: what this paper means, in simple Hindi. It can **read it aloud** for people who can't read. It finds the **deadline** with a countdown, the **money**, the exact **steps**, and what documents to carry. One tap adds a reminder." |
-| **1:15-1:40** DEMO 2: SCAM | Photograph the fake "digital arrest" notice. The red **रुकिए - यह धोखा है** banner appears with red flags and the **📞 1930** button. | "Now the scary one. Kagaz Saathi instantly says **STOP - this is a scam**, and shows why: a personal UPI ID, 'digital arrest' which doesn't exist in Indian law, a WhatsApp-only contact. One tap calls the national cyber-fraud helpline 1930. This is the moment people lose money, and we catch it right there." |
-| **1:40-2:00** DEMO 3 | Switch language to **Tamil / Marathi** and run the scholarship letter. Use the 🎤 mic to ask "मुझे कौन से कागज़ चाहिए?" and show the answer. Tap **Share on WhatsApp** and show the message. | "Same paper, any language: here's the scholarship letter in Tamil. Students can **ask by voice**. And because in India the family helps, one tap **shares it on WhatsApp** with a son or daughter in another city." |
-| **2:00-2:25** HOW (AWS) | Show the architecture diagram (zoom slowly). | "It's fully serverless on AWS Free Tier. CloudFront and S3 serve the app. API Gateway and Lambda run the logic. **Amazon Bedrock with Amazon Nova** reads the photo, understands it, translates it and checks for fraud in one call. **Amazon Polly** speaks Hindi. DynamoDB stores share links that auto-expire. Photos are never stored." |
-| **2:25-2:40** IMPACT / CLOSE | Back to the person from the opening, now smiling, phone in hand. Logo + live URL on screen. | "No app to install, no login, works on any cheap phone. Kagaz Saathi gives every Indian a patient, honest friend who reads their papers, so nobody misses a deadline, loses a benefit, or falls for a scam again. **Kagaz Saathi - har kagaz, aapki bhasha mein.**" |
+**Final video:** `Kagaz_Saathi_Demo_Video.mp4`: 1920×1080, 2:22, narrated. Recorded on the redesigned web app.
+**Live prototype:** {{LIVE_URL}}
 
-### Recording tips
-- Use real printouts of the 3 sample documents (in the repo at `frontend/samples/`) or a real bill/letter of your own (hide personal numbers).
-- If possible, film a **real family member or neighbour** using it. This is worth more than any slide for the "Bharat Impact" and "Storytelling" scores.
-- Keep the screen recording at **portrait 1080×1920** and add big subtitles (CapCut/InShot auto-captions are free).
-- Show the **live AWS URL** clearly at least once (judges check it's live on AWS).
-- Export as MP4 and upload to the Drive folder. Also upload to YouTube as *Unlisted* and put the link in the Drive folder as a backup.
+| Scene | Narration |
+|---|---|
+| Hook: three real-looking notices | Every month, millions of Indian families receive official papers. Electricity notices. Scholarship decisions. Bank letters. Even police notices. Most are written in difficult, official English, and only about one in ten Indians speaks English. |
+| Problem: 1 in 10 speak English, missed deadlines, digital-arrest scams | So people pay an agent to read their own letters. They miss deadlines, lose scholarships, and get their power cut. And fake digital arrest notices are cheating families out of their savings. |
+| Home page and live jargon → plain-words demo | Meet Kaagaz Saathi. Just open the link. No app, no login. It turns legal jargon into plain words, in twelve Indian languages. |
+| Electricity notice: verdict, headline, do this next, countdown, checklist | Add a photo of the paper. In seconds, you get a verdict, a one line headline, and the one thing to do next. The deadline, with a live countdown. The amount. And the steps, as a checklist you can tick off. |
+| USP 1: Write my reply (letter drafted in one tap) | And here is what makes Kaagaz Saathi different. Understanding a notice is only half the problem. You still have to respond. With one tap, Kaagaz Saathi writes the formal letter for you. Asking for instalments, disputing a bill you already paid, or requesting a correction, with your own reference numbers, ready to print or share. |
+| USP 2: Scam X-ray on a fake police notice, call 1930, complaint letter | Now, a scary police notice. Kaagaz Saathi immediately says: likely a scam. And Scam X-ray shows the evidence. Every link, phone number and UPI ID is checked. Official ones in green, suspicious ones in red. Tap any of them to see why. One tap calls nineteen thirty, the national cyber fraud helpline. Another writes your police complaint. |
+| Switch to Hindi, listen, ask by voice, WhatsApp | Prefer Hindi? Switch the language, and the whole explanation changes. Listen to it, ask questions by voice, and share it with family on WhatsApp. |
+| AWS architecture | Kaagaz Saathi is fully serverless on A W S. CloudFront and S3 serve the app. API Gateway and Lambda run the logic. Amazon Bedrock, with Amazon Nova, reads the photo, explains it, checks it for fraud, and drafts your reply. Amazon Polly gives it a natural Indian voice. DynamoDB stores share links that expire automatically. And your photo is never stored. |
+| Close | Kaagaz Saathi. More than a translator. Cheaper than an agent. So nobody misses a deadline, loses a benefit, or falls for a scam again. |
+| Tagline | हर कागज़, आपकी भाषा में। |
+
+**Demo Day (3-minute live demo) tip:** follow the same order live on the AWS URL. Start with a real paper from someone in your family, then the scam notice with Scam X-ray, then "Write my reply". Keep 20 seconds for the AWS architecture.

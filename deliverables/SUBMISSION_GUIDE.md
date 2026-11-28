@@ -8,16 +8,17 @@
 - [ ] AWS account → **AWS Console** → region **Asia Pacific (Mumbai) ap-south-1**
 - [ ] CloudShell: Bedrock test command works
 - [ ] CloudShell: `git clone https://github.com/ronraheja00-gif/AWS.git kagaz-saathi && cd kagaz-saathi && ./deploy.sh`
-- [ ] Open the printed `https://xxxx.cloudfront.net` URL on a phone and test all 3 samples **plus one real paper of your own**
+- [x] Live at https://dq7yka1tc1ogl.cloudfront.net
+- [ ] Open the URL on a phone and test all 3 samples **plus one real paper of your own**
 - [ ] Make the GitHub repo **public** (Settings → General → Danger zone → Change visibility)
 - [ ] Do not delete the stack: the URL must stay live **through Demo Day (17 Dec)**
 
 ## C. Demo video
-- [x] `Kagaz_Saathi_Demo_Video.mp4`: 1920x1080, 2:27, with narration. Ready to upload.
+- [x] `Kagaz_Saathi_Demo_Video.mp4`: 1920x1080, 2:22, narrated, new design, both USPs. Ready to upload.
 - [ ] Also upload it to YouTube as *Unlisted* and put that link in 00_LINKS.txt as a backup
 - (Optional) Once the app is live, Claude can re-record the same video against the live AWS URL (tools/video/)
 
-## D. Google Drive folder (share as "Anyone with the link → Viewer")
+## D. Google Drive folder: ready-made in `Kagaz_Saathi_Submission.zip` (unzip and upload the folder) (share as "Anyone with the link → Viewer")
 ```
 Kagaz Saathi - <Team name>/
   00_LINKS.txt            <- live URL, repo URL, video YouTube link, team + Builder Center aliases

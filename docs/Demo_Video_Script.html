@@ -31,118 +31,99 @@ hr{border:0;border-top:1px solid #ddd} a{color:#137a66} tr{page-break-inside:avo
 </style>
 </head>
 <body>
-<h1 id="kagaz-saathi---demo-video-script">Kagaz Saathi - Demo Video
+<h1 id="kagaz-saathi-demo-video-script">Kagaz Saathi: Demo Video
 Script</h1>
-<p><strong>Target length: 2:40</strong> (the hard limit is 3:00). Record
-the phone screen on the <strong>live AWS URL</strong> (Android: built-in
-screen recorder; or Chrome DevTools mobile view + OBS). Speak in
-Hinglish or English, whichever feels natural. Judges score <strong>who
-it helps and how</strong>, so show a real person and real paper.</p>
+<p><strong>Final video:</strong>
+<code>Kagaz_Saathi_Demo_Video.mp4</code>: 1920×1080, 2:22, narrated.
+Recorded on the redesigned web app. <strong>Live prototype:</strong>
+https://dq7yka1tc1ogl.cloudfront.net</p>
 <table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 50%" />
+<col style="width: 50%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th>Time</th>
-<th>On screen</th>
-<th>Voice-over (what you say)</th>
+<th>Scene</th>
+<th>Narration</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>0:00-0:20</strong> HOOK</td>
-<td>Close-up: a real elderly person / parent holding an official English
-letter, looking confused. Then a phone screen showing a scary “DIGITAL
-ARREST” notice.</td>
-<td>“Every month my <em>(mother/uncle/neighbour)</em> gets letters like
-this: electricity notices, bank letters, scholarship papers, all in
-difficult English. Only 1 in 10 Indians speaks English. And criminals
-know it: fake ‘police’ notices like this one cheat families of their
-savings.”</td>
+<td>Hook: three real-looking notices</td>
+<td>Every month, millions of Indian families receive official papers.
+Electricity notices. Scholarship decisions. Bank letters. Even police
+notices. Most are written in difficult, official English, and only about
+one in ten Indians speaks English.</td>
 </tr>
 <tr class="even">
-<td><strong>0:20-0:35</strong> PROBLEM</td>
-<td>Text cards: “1 in 4 Indians aged 7+ can’t read”, “Missed deadline =
-power cut / lost scholarship”, “Digital-arrest scams”.</td>
-<td>“So people pay an agent to read their own letters, miss deadlines,
-lose scholarships, or panic and pay a scammer. We asked: what if anyone
-could just take a photo and understand it?”</td>
+<td>Problem: 1 in 10 speak English, missed deadlines, digital-arrest
+scams</td>
+<td>So people pay an agent to read their own letters. They miss
+deadlines, lose scholarships, and get their power cut. And fake digital
+arrest notices are cheating families out of their savings.</td>
 </tr>
 <tr class="odd">
-<td><strong>0:35-1:15</strong> DEMO 1</td>
-<td>Open the live URL on the phone. Choose <strong>हिंदी</strong>. Tap
-<strong>Take photo</strong> and photograph the electricity notice.
-Result appears. Tap <strong>🔊 सुनें</strong> and let it speak for ~5 s.
-Scroll: <strong>15 दिन बाकी</strong>, money, steps, documents checklist.
-Tap <strong>🔔 याद दिलाएँ</strong>.</td>
-<td>“This is Kagaz Saathi. Choose your language - 12 Indian languages.
-Take a photo. In seconds: what this paper means, in simple Hindi. It can
-<strong>read it aloud</strong> for people who can’t read. It finds the
-<strong>deadline</strong> with a countdown, the <strong>money</strong>,
-the exact <strong>steps</strong>, and what documents to carry. One tap
-adds a reminder.”</td>
+<td>Home page and live jargon → plain-words demo</td>
+<td>Meet Kaagaz Saathi. Just open the link. No app, no login. It turns
+legal jargon into plain words, in twelve Indian languages.</td>
 </tr>
 <tr class="even">
-<td><strong>1:15-1:40</strong> DEMO 2: SCAM</td>
-<td>Photograph the fake “digital arrest” notice. The red <strong>रुकिए -
-यह धोखा है</strong> banner appears with red flags and the <strong>📞
-1930</strong> button.</td>
-<td>“Now the scary one. Kagaz Saathi instantly says <strong>STOP - this
-is a scam</strong>, and shows why: a personal UPI ID, ‘digital arrest’
-which doesn’t exist in Indian law, a WhatsApp-only contact. One tap
-calls the national cyber-fraud helpline 1930. This is the moment people
-lose money, and we catch it right there.”</td>
+<td>Electricity notice: verdict, headline, do this next, countdown,
+checklist</td>
+<td>Add a photo of the paper. In seconds, you get a verdict, a one line
+headline, and the one thing to do next. The deadline, with a live
+countdown. The amount. And the steps, as a checklist you can tick
+off.</td>
 </tr>
 <tr class="odd">
-<td><strong>1:40-2:00</strong> DEMO 3</td>
-<td>Switch language to <strong>Tamil / Marathi</strong> and run the
-scholarship letter. Use the 🎤 mic to ask “मुझे कौन से कागज़ चाहिए?” and
-show the answer. Tap <strong>Share on WhatsApp</strong> and show the
-message.</td>
-<td>“Same paper, any language: here’s the scholarship letter in Tamil.
-Students can <strong>ask by voice</strong>. And because in India the
-family helps, one tap <strong>shares it on WhatsApp</strong> with a son
-or daughter in another city.”</td>
+<td>USP 1: Write my reply (letter drafted in one tap)</td>
+<td>And here is what makes Kaagaz Saathi different. Understanding a
+notice is only half the problem. You still have to respond. With one
+tap, Kaagaz Saathi writes the formal letter for you. Asking for
+instalments, disputing a bill you already paid, or requesting a
+correction, with your own reference numbers, ready to print or
+share.</td>
 </tr>
 <tr class="even">
-<td><strong>2:00-2:25</strong> HOW (AWS)</td>
-<td>Show the architecture diagram (zoom slowly).</td>
-<td>“It’s fully serverless on AWS Free Tier. CloudFront and S3 serve the
-app. API Gateway and Lambda run the logic. <strong>Amazon Bedrock with
-Nova Lite</strong> reads the photo, understands it, translates it and
-checks for fraud in one call. <strong>Amazon Polly</strong> speaks
-Hindi. DynamoDB stores share links that auto-expire. Photos are never
-stored.”</td>
+<td>USP 2: Scam X-ray on a fake police notice, call 1930, complaint
+letter</td>
+<td>Now, a scary police notice. Kaagaz Saathi immediately says: likely a
+scam. And Scam X-ray shows the evidence. Every link, phone number and
+UPI ID is checked. Official ones in green, suspicious ones in red. Tap
+any of them to see why. One tap calls nineteen thirty, the national
+cyber fraud helpline. Another writes your police complaint.</td>
 </tr>
 <tr class="odd">
-<td><strong>2:25-2:40</strong> IMPACT / CLOSE</td>
-<td>Back to the person from the opening, now smiling, phone in hand.
-Logo + live URL on screen.</td>
-<td>“No app to install, no login, works on any cheap phone. Kagaz Saathi
-gives every Indian a patient, honest friend who reads their papers, so
-nobody misses a deadline, loses a benefit, or falls for a scam again.
-<strong>Kagaz Saathi - har kagaz, aapki bhasha mein.</strong>”</td>
+<td>Switch to Hindi, listen, ask by voice, WhatsApp</td>
+<td>Prefer Hindi? Switch the language, and the whole explanation
+changes. Listen to it, ask questions by voice, and share it with family
+on WhatsApp.</td>
+</tr>
+<tr class="even">
+<td>AWS architecture</td>
+<td>Kaagaz Saathi is fully serverless on A W S. CloudFront and S3 serve
+the app. API Gateway and Lambda run the logic. Amazon Bedrock, with
+Amazon Nova, reads the photo, explains it, checks it for fraud, and
+drafts your reply. Amazon Polly gives it a natural Indian voice.
+DynamoDB stores share links that expire automatically. And your photo is
+never stored.</td>
+</tr>
+<tr class="odd">
+<td>Close</td>
+<td>Kaagaz Saathi. More than a translator. Cheaper than an agent. So
+nobody misses a deadline, loses a benefit, or falls for a scam
+again.</td>
+</tr>
+<tr class="even">
+<td>Tagline</td>
+<td>हर कागज़, आपकी भाषा में।</td>
 </tr>
 </tbody>
 </table>
-<h3 id="recording-tips">Recording tips</h3>
-<ul>
-<li>Use real printouts of the 3 sample documents (in the repo at
-<code>frontend/samples/</code>) or a real bill/letter of your own (hide
-personal numbers).</li>
-<li>If possible, film a <strong>real family member or neighbour</strong>
-using it. This is worth more than any slide for the “Bharat Impact” and
-“Storytelling” scores.</li>
-<li>Keep the screen recording at <strong>portrait 1080×1920</strong> and
-add big subtitles (CapCut/InShot auto-captions are free).</li>
-<li>Show the <strong>live AWS URL</strong> clearly at least once (judges
-check it’s live on AWS).</li>
-<li>Export as MP4 and upload to the Drive folder. Also upload to YouTube
-as <em>Unlisted</em> and put the link in the Drive folder as a
-backup.</li>
-</ul>
+<p><strong>Demo Day (3-minute live demo) tip:</strong> follow the same
+order live on the AWS URL. Start with a real paper from someone in your
+family, then the scam notice with Scam X-ray, then “Write my reply”.
+Keep 20 seconds for the AWS architecture.</p>
 </body>
 </html>
